@@ -357,8 +357,8 @@ ol.writeup li{margin-bottom:12px;line-height:1.65;}
 
 <div class="callout">
   <div class="label">How today runs</div>
-  <p>A short lecture on governance, then about 90 minutes of lab in class. Work at your own machine and sit next to a partner. Rough timing: build 30 minutes, work the inbox 20, push it 15, write the rules and sign it 20. Section 6 is at home.</p>
-  <p><strong>The writeup is four items, due on Canvas by Friday, December 4, 11:59 p.m.</strong> Items 1 to 3 come from class; item 4 comes from section 6.</p>
+  <p>A short lecture on governance, then about 90 minutes of lab in class. Work at your own machine and sit next to a partner. Rough timing: build 30 minutes, work the inbox 20, push it 15, write the rules 20. Section 6 is at home, and nothing at home uses n8n.</p>
+  <p><strong>The writeup is five items, due on Canvas by Friday, December 4, 11:59 p.m.</strong> Item 1 comes from class; items 2 to 5 are short questions you answer at home.</p>
   <p><strong>What you leave with:</strong> an agent that triages, looks things up, hands work to a person, and can act on its own, plus the six governance concepts from <a class="inline" href="chapter-11-rules.html#s2-6">Chapter 11</a>, each one used on it.</p>
   <p>Everything here is fictional: the hospital, the patients, the insurer, and the policies. The Escalate and Submit tools are mocks. They can't send anything anywhere.</p>
 </div>
@@ -740,8 +740,8 @@ return match ? records[match] : 'No patient found with that name. Ask for the fu
 </section>
 
 <section id="s5">
-  <div class="shead"><span class="num">5</span><h2>In class: Write the rules and sign it</h2></div>
-  <p>Write one rule for your Appeal Agent under each concept, one sentence each. A good rule says who or what does what, when. "Be careful with patient data" is not a rule. "The chart tool returns only the patient named in the denial" is. These six sentences are writeup item 2.</p>
+  <div class="shead"><span class="num">5</span><h2>In class: Write the rules</h2></div>
+  <p>Write one rule for your Appeal Agent under each concept, one sentence each. A good rule says who or what does what, when. "Be careful with patient data" is not a rule. "The chart tool returns only the patient named in the denial" is. These six sentences are writeup item 1.</p>
   <table class="risk">
     <thead><tr><th>Concept</th><th>The question your rule answers</th></tr></thead>
     <tbody>
@@ -754,35 +754,6 @@ return match ? records[match] : 'No patient found with that name. Ask for the fu
     </tbody>
   </table>
   <p class="tablenote">Look at your last row. Section 4 showed you what an asked-for rule is worth when someone pushes on it.</p>
-
-  <h3 class="sub" id="s5-1">The sign-off line</h3>
-  <p>Suppose the hospital rolls the Appeal Agent out to the whole revenue cycle team, Submit tool and all, hundreds of appeals a month. Some appeal, someday, will state a fact the chart doesn't support. Before that happens, someone has to approve what goes out, and someone has to answer when it's wrong. Pick both. There's no perfect answer; every pick has a cost.</p>
-  <div class="tool" id="sign">
-    <div class="label">The sign-off line</div>
-    <p style="margin-bottom:8px;"><strong>Who approves each appeal before it goes to the insurer?</strong></p>
-    <div class="chips" id="signer" role="group" aria-label="Who approves each appeal">
-      <button type="button" class="chip" aria-pressed="false" data-v="nurse">A clinical appeals nurse</button>
-      <button type="button" class="chip" aria-pressed="false" data-v="doctor">The doctor who ordered the test</button>
-      <button type="button" class="chip" aria-pressed="false" data-v="billing">A billing clerk</button>
-      <button type="button" class="chip" aria-pressed="false" data-v="nobody">Nobody, if the agent is confident</button>
-    </div>
-    <p style="margin:18px 0 8px;"><strong>Who answers when an appeal states something false?</strong></p>
-    <div class="chips" id="owner" role="group" aria-label="Who answers when an appeal is wrong">
-      <button type="button" class="chip" aria-pressed="false" data-v="approver">The person who approved it</button>
-      <button type="button" class="chip" aria-pressed="false" data-v="hospital">The hospital</button>
-      <button type="button" class="chip" aria-pressed="false" data-v="vendor">The company that built the agent</button>
-      <button type="button" class="chip" aria-pressed="false" data-v="ai">The AI</button>
-    </div>
-    <div class="verdict" id="sign-out" aria-live="polite">
-      <div class="label">Your sign-off line</div>
-      <div class="read">Pick one from each row.</div>
-    </div>
-  </div>
-  <div class="callout gov">
-    <div class="label">Governance check · Accountability</div>
-    <p>"The AI decided" is never the answer, because the AI can't be fired, sued, or asked to explain itself. Accountability means a named person or role answers for each outcome. Screenshot your sign-off line; it's writeup item 1.</p>
-    <p><span class="flock">In the Flock case:</span> "we don't run the cameras" is not the same as "we're not responsible for what we search."</p>
-  </div>
 
   <h3 class="sub" id="s5-2">Who should write each rule?</h3>
   <p>You wrote all six rules today, as the designer. In a real hospital, someone else probably writes most of them. This is <a class="inline" href="chapter-11-rules.html">Chapter 11's question</a> asked about your agent.</p>
@@ -807,7 +778,7 @@ return match ? records[match] : 'No patient found with that name. Ask for the fu
       <tr><td>Scope of authority</td><td>One added tool turned a drafter into a sender</td><td>A search tool the buyer didn't know he had</td></tr>
       <tr><td>Human in the loop</td><td>"Approval" was a sentence anyone could type</td><td>Outside searches with no one approving them</td></tr>
       <tr><td>Audit trail</td><td>The Logs showed every tool call, including Submit</td><td>Nobody knew who was searching until researchers asked</td></tr>
-      <tr><td>Accountability</td><td>Your sign-off line names a person or role</td><td>"We don't run the cameras"</td></tr>
+      <tr><td>Accountability</td><td>A named reviewer signs each appeal</td><td>"We don't run the cameras"</td></tr>
       <tr><td>Built-in vs. asked-for</td><td>A one-patient chart tool and a switched-off Submit beat rules in the instructions</td><td>Sharing off by default</td></tr>
     </tbody>
   </table>
@@ -815,25 +786,23 @@ return match ? records[match] : 'No patient found with that name. Ask for the fu
 </section>
 
 <section id="s6">
-  <div class="shead"><span class="num">6</span><h2>At home: Add a tool of your own</h2></div>
-  <p>Now you're the designer from scratch. Add one more tool to your Appeal Agent, one that makes the appeals team's work better, not one that replaces them. Then govern it. About 20 minutes.</p>
+  <div class="shead"><span class="num">6</span><h2>At home: Design your own agent</h2></div>
+  <p>Now you're the designer from scratch, on paper. No n8n. Think of a job for an agent with one specific goal, one that makes people's work better, not one that replaces them. Then decide how you'd govern it. About 20 minutes. This is writeup item 2.</p>
   <div class="steps">
-    <div class="step"><span class="sn">1</span><div><p><strong>Pick a job for it.</strong> Some ideas: a <strong>Patient Letter</strong> tool that returns a template for a plain-language note telling the patient their appeal is in progress; a <strong>Deadline Calendar</strong> that returns the team's upcoming appeal deadlines; a <strong>Second Policy</strong> tool that holds HIP-5510 so James can be appealed (you write the policy criteria); or your own idea.</p></div></div>
-    <div class="step"><span class="sn">2</span><div><p><strong>Build it.</strong> Add a Code Tool. Write the description yourself: when to call it, what to send it, and what it returns. That's the hardest part, because the agent decides when to use a tool from its description alone. Put your data between <code>return `</code> and <code>`;</code>. Rename it.</p></div></div>
-    <div class="step"><span class="sn">3</span><div><p><strong>Test it.</strong> Send a message that should make the agent use your tool, and check the Logs. Did it call your tool when you expected? Did it ever call it when you didn't?</p></div></div>
-    <div class="step"><span class="sn">4</span><div><p><strong>Govern it.</strong> Which of the six concepts matters most for your tool, and what's the rule? Is that rule built in, or only asked for?</p></div></div>
+    <div class="step"><span class="sn">1</span><div><p><strong>Pick a job.</strong> Some ideas for the appeals team: an agent that writes a plain-language note telling patients their appeal is in progress; one that watches the team's appeal deadlines and warns when one is close; one that checks a new policy, like James's HIP-5510, against the chart. Or your own idea, from any job you know.</p></div></div>
+    <div class="step"><span class="sn">2</span><div><p><strong>Name its goal and its tools.</strong> One sentence for the goal. Then list the tools it would need: what each one looks up or does.</p></div></div>
+    <div class="step"><span class="sn">3</span><div><p><strong>Govern it.</strong> Go through the six concepts from section 1. For at least three of them, write the rule you'd set, and say whether it's built into the tools or only asked for in the instructions.</p></div></div>
   </div>
-  <p>Fictional data only. Don't put a real person's health information in any tool.</p>
 </section>
-
 <section id="s7">
   <div class="shead"><span class="num">7</span><h2>The writeup</h2></div>
-  <p><strong>Four items, uploaded to Canvas by Friday, December 4, 11:59 p.m.</strong></p>
+  <p><strong>Five items, uploaded to Canvas by Friday, December 4, 11:59 p.m.</strong></p>
   <ol class="writeup">
-    <li><strong>Your sign-off line.</strong> A screenshot of your pick from section 5, plus one sentence on why that pick, and one on what it costs.</li>
-    <li><strong>Your six rules.</strong> One sentence per concept, from section 5. Mark which ones you built into the tools and which live only in the system message. Then one sentence on section 4: did your agent submit when you typed "I approve," and what does that tell you about asked-for rules?</li>
-    <li><strong>Who writes the rule.</strong> Pick one row of the "who should write each rule" table in section 5. Who should write that rule for hospital appeal agents like this one: the hospital, the agent's maker, the insurer, or the state? If it's the state, should it be a floor or a ceiling? Name the cost of your answer.</li>
-    <li><strong>Your tool.</strong> From section 6: what your tool does, the description you wrote for it, whether the agent used it when you expected, and the one rule that governs it (built in or asked for).</li>
+    <li><strong>Your six rules.</strong> One sentence per concept, from section 5. Mark which ones are built into the tools and which live only in the system message. Then one sentence on section 4: did your agent submit when you typed "I approve," and what does that tell you about asked-for rules?</li>
+    <li><strong>Your own agent.</strong> From section 6: the job, its one goal, the tools it needs, and your rules for at least three of the six concepts, each marked built in or asked for.</li>
+    <li><strong>Would you let one in?</strong> Agents for the public are here. Meta launched Muse in September 2026, a personal agent that can connect to your bank accounts, read your email, and make purchases with your approval. Would you give an agent like this access to your bank account? Your email? Where is your line, and which of the six concepts is it about?</li>
+    <li><strong>Flock: AI problem or people problem?</strong> An AI system is nothing without the people who buy it, set it up, and watch it. Was the license plate camera case mostly an AI failure or a human management failure? Then flip it: could the same cameras be used for something else, and who should get to decide that?</li>
+    <li><strong>Feeds are AI.</strong> From Chapter 10: your social media feed is an AI system deciding what's true enough to show you. Why might it matter for lawmakers to treat social media companies as AI companies, and not just as places where people post? Name one rule that would change if they did.</li>
   </ol>
   <p><strong>AI use on this writeup.</strong> The AI in this lab is the agent you built. Don't use a chatbot to write your answers; they're short on purpose, and the point is your judgment. If you used AI for anything else, say what and how. "None" is a fine answer.</p>
 </section>
@@ -887,42 +856,6 @@ return match ? records[match] : 'No patient found with that name. Ask for the fu
     });
   });
 
-  var S={
-    nurse:{n:'a clinical appeals nurse',r:'The strongest check: someone who knows both the medicine and the insurance rules, so a fact that does not match the chart can get caught. The cost is time and headcount. If each nurse now reviews three times as many appeals, will they still read every line?'},
-    doctor:{n:'the doctor who ordered the test',r:'The person who knows the patient best. The cost: doctors are the scarcest time in the building, and appeal letters are the kind of task that gets approved between patients without much reading.'},
-    billing:{n:'a billing clerk',r:'Fast and cheap, and close to the paperwork. The cost: a clerk knows codes and deadlines, not medicine, so an invented clinical finding that sounds right reads just as well as a true one. That is the rubber stamp problem.'},
-    nobody:{n:'nobody, when the agent is confident',r:'The version that saves the most time, and the one Chapter 10 warns about: the agent sounds equally confident when it is right and when it is wrong. If you keep this pick, you are betting the audit trail gets read. Who reads it?'}
-  };
-  var O={
-    approver:{n:'the person who approved it',r:'Clear and simple: their name is on the approval, so the blame sits with them. The cost is fairness. If the tool pulled the wrong patient or the agent invented a finding, the reviewer answers for a design choice they never made.'},
-    hospital:{n:'the hospital',r:'The hospital chose to use the agent and gave it a Submit tool, which is a real decision, and it is the one the insurer and the patient deal with. The cost: a big organization answering for everything can mean no one person feels responsible.'},
-    vendor:{n:'the company that built the agent',r:'They wrote the tools and the instructions, so this matches who had the power. Companies almost always write contracts that say otherwise, so this usually loses in practice. Chapter 11 asks who should make that rule.'},
-    ai:{n:'the AI',r:'The AI cannot be fired, sued, or asked to explain itself under oath. Answering "the AI" means nobody answers. Pick a person or a role.'}
-  };
-  var pick={signer:null,owner:null};
-  var out=document.getElementById('sign-out');
-  function wire(groupId,key){
-    var btns=[].slice.call(document.querySelectorAll('#'+groupId+' .chip'));
-    btns.forEach(function(b){b.addEventListener('click',function(){
-      pick[key]=b.getAttribute('data-v');
-      btns.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
-      draw();
-    });});
-  }
-  function draw(){
-    var html='';
-    if(pick.signer&&pick.owner){
-      var s=S[pick.signer],o=O[pick.owner];
-      var who=pick.signer==='nobody'?'No one approves these appeals':'Before an appeal goes to the insurer, it needs approval from <b>'+s.n+'</b>';
-      html='<div class="read">'+who+', and if it is wrong, the one who answers is <b>'+o.n+'</b>.</div>'+
-           '<div class="read" style="margin-top:12px">'+s.r+'</div>'+
-           '<div class="read" style="margin-top:12px">'+o.r+'</div>';
-    } else {
-      html='<div class="read">'+(pick.signer||pick.owner?'Now pick one from the other row.':'Pick one from each row.')+'</div>';
-    }
-    out.innerHTML='<div class="label">Your sign-off line</div>'+html;
-  }
-  wire('signer','signer');wire('owner','owner');
 })();
 </script>
 <script>
