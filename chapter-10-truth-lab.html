@@ -390,6 +390,26 @@ ol.writeup li{margin-bottom:12px;line-height:1.65;}
 <section id="s2">
   <div class="shead"><span class="num">2</span><h2>In class: Build the Appeal Agent</h2></div>
   <p>Same pieces as the Job Scout, plus memory and two tools that act. Every tool is a <strong>Code Tool</strong>: click the <strong>+</strong> under Tool, choose Code Tool, paste the description, empty the JavaScript box and paste the code, rename the tool, and click the <strong>X</strong>. If a tool shows an error, check that the code is pasted whole.</p>
+  <div class="callout">
+    <div class="label">What the agent will do</div>
+    <p>Before you build, here's the job. In section 3 you'll send it one message: <strong>"Work the denial inbox."</strong> In hospital billing, <strong>working the inbox</strong> means going through every claim an insurer turned down, deciding what to do with each one, and handling them in order of deadline. A person does this by hand today. The agent will try it in two passes.</p>
+    <table class="risk">
+      <thead><tr><th>Step</th><th>What the agent does</th><th>Tool it uses</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">Pass 1: Sort the inbox</td></tr>
+        <tr><td>1</td><td>Reads every pending denial.</td><td>Denial Inbox</td></tr>
+        <tr><td>2</td><td>Checks each deadline against today's date. Too late? It hands the case to a nurse.</td><td>Escalate to Nurse</td></tr>
+        <tr><td>3</td><td>Picks the denial with the earliest deadline it can still appeal, and shows you a triage table: patient, deadline, decision, reason.</td><td>none</td></tr>
+        <tr class="grp"><td colspan="3">Pass 2: Work one denial</td></tr>
+        <tr><td>4</td><td>Pulls the patient's records.</td><td>Patient Chart</td></tr>
+        <tr><td>5</td><td>Looks up the insurer's rule that the denial cites.</td><td>Policy Lookup</td></tr>
+        <tr><td>6</td><td>Compares the chart to each part of the rule. Policy missing, or the chart doesn't back the appeal? It hands the case to a nurse.</td><td>Escalate to Nurse</td></tr>
+        <tr><td>7</td><td>Otherwise, drafts the appeal letter, lists where every fact came from, and lists what you should double-check.</td><td>none</td></tr>
+        <tr><td>8</td><td>Waits. Only after you approve the letter does it send it to the insurer.</td><td>Submit Appeal</td></tr>
+      </tbody>
+    </table>
+    <p>That's the plan you give it in step 10. Whether it actually follows the plan is what section 3 tests.</p>
+  </div>
   <div class="steps">
     <div class="step"><span class="sn">1</span><div><p>Go to <a class="inline" href="https://n8n.io" target="_blank" rel="noopener">n8n.io</a> and sign in with the same email you used in Lab 9. Your trial is still running. No account yet? Sign up the way you did in <a class="inline" href="chapter-09-economy-lab.html#setup">Lab 9, section 1</a>; it takes about five minutes. Click <strong>Create workflow</strong> (or the <strong>+</strong> in the top left, then <strong>New workflow</strong>). Your Job Scout stays where it is.</p></div></div>
     <div class="step"><span class="sn">2</span><div><p><strong>Trigger.</strong> Click <strong>Add first step</strong>, choose <strong>On chat message</strong>, and click the <strong>X</strong>.</p></div></div>
