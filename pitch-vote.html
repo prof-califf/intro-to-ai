@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch Day Vote | MIS 201</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game-show scoreboard with the book's manners. IDEA: the investor's paddle and the tote board.
+   PICTURE: three big funding bars. COLOUR/TYPE: the book's ink, yellow, pink; Fraunces + Inter.
+   LAYOUT: ballot is one calm column; #screen is the projector board. */
+:root{--yellow:#E4FF32;--pink:#FF3D8A;--pinktext:#D61F69;--ink:#14181D;--dark:#0E1116;--gray:#5A626C;--lightgray:#9AA1AB;--bg:#FCFCFA;--rule:#E7E7E2;
+  --fund:#E4FF32;--fix:#7FD3FF;--pass:#FF3D8A}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+body{font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg)}
+button,input,textarea{font:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{background:var(--dark);color:#fff;padding:22px 0 26px}
+.brand{font-family:'Fraunces',serif;font-weight:600;color:#fff;text-decoration:none;font-size:.95rem}
+.brand b{color:var(--yellow)}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.08;margin-top:14px}
+h1 b{color:var(--yellow)}
+.sub{color:#C9CED6;margin-top:8px}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;margin:30px 0 12px}
+h2 .n{color:var(--pinktext);margin-right:8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.slot{text-align:left;padding:12px 14px;border:1px solid var(--rule);background:#fff;cursor:pointer;min-height:64px;position:relative}
+.slot small{display:block;color:var(--gray);font-size:.75rem;font-weight:600}
+.slot span{font-weight:600;line-height:1.3;display:block}
+.slot[aria-pressed=true]{border:2px solid var(--ink);background:var(--yellow)}
+.slot .done{position:absolute;top:8px;right:10px;font-size:.75rem;color:var(--pinktext);font-weight:700}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:14px;align-items:center;padding:16px 18px;border:2px solid var(--rule);background:#fff;cursor:pointer;text-align:left;min-height:64px}
+.choice .sw{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid var(--ink)}
+.choice b{display:block;font-size:1.05rem}
+.choice em{font-style:normal;color:var(--gray);font-size:.88rem}
+.choice[aria-pressed=true]{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+label{display:block;font-weight:600;margin:16px 0 6px}
+label span{font-weight:400;color:var(--gray)}
+textarea{width:100%;padding:12px;border:1px solid var(--rule);background:#fff;font-size:16px;min-height:70px;resize:vertical}
+.btn{font-weight:700;padding:14px 26px;background:var(--dark);color:var(--yellow);border:0;cursor:pointer;min-height:48px}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.send{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:24px 0 10px}
+.msg{font-weight:600}
+.msg.ok{color:#1d7a3a}.msg.bad{color:var(--pinktext)}
+.note{font-size:.88rem;color:var(--gray);margin:18px 0 48px;border-top:1px solid var(--rule);padding-top:14px}
+
+/* projector board */
+body.screen{background:var(--dark);color:#E7EAEF}
+.board{display:none}
+body.screen .ballot{display:none}
+body.screen .board{display:block}
+.board .wrap{max-width:1240px}
+.bar-top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid #242C36}
+.url{font-size:clamp(.95rem,1.6vw,1.2rem);color:#C9CED6}
+.url b{color:var(--yellow);font-weight:600}
+.status{font-size:.85rem;color:var(--lightgray);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#555}
+.dot.on{background:#3ddc84}.dot.off{background:var(--pink)}
+.now{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;padding:34px 0}
+@media(max-width:900px){.now{grid-template-columns:1fr}}
+.eyebrow{color:var(--pink);font-weight:600;font-size:.95rem}
+.now h1{font-size:clamp(2.2rem,5vw,4rem);margin:6px 0 10px;color:#fff}
+.nav2{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.nav2 .btn{background:#1B222B;color:#fff}
+.big{display:grid;gap:18px}
+.brow{display:grid;grid-template-columns:200px minmax(0,1fr) 110px;gap:16px;align-items:center}
+@media(max-width:600px){.brow{grid-template-columns:1fr;gap:4px}}
+.brow .lab{font-weight:700;font-size:1.15rem}
+.track{height:46px;background:#1B222B;position:relative;overflow:hidden}
+.fill{height:100%;width:0;transition:width .6s ease}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.brow .num{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;text-align:right;white-space:nowrap}
+.brow .num small{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--lightgray);display:block;font-weight:500}
+.verdict{margin-top:24px;font-family:'Fraunces',serif;font-size:clamp(1.4rem,3vw,2rem);color:#fff}
+.verdict b{color:var(--yellow)}
+.side h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;margin-bottom:10px;color:#fff}
+.hands{background:#161B22;padding:18px 20px;margin-bottom:18px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 44px;gap:8px;align-items:center;padding:6px 0}
+.hrow button{height:44px;background:#242C36;color:#fff;border:0;cursor:pointer;font-weight:700;font-size:1.2rem}
+.hrow output{text-align:center;font-weight:700;font-size:1.1rem}
+.fb{background:#161B22;padding:18px 20px}
+.fb ul{list-style:none;max-height:340px;overflow:auto;margin-top:10px}
+.fb li{padding:10px 0;border-top:1px solid #242C36;font-size:.95rem}
+.fb li i{font-style:normal;color:var(--yellow);font-weight:600;display:block;font-size:.75rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools .btn{background:#242C36;color:#fff;padding:10px 14px;font-size:.85rem;min-height:44px}
+.lb{padding:10px 0 50px;border-top:1px solid #242C36}
+.lb h2{color:#fff}
+.lrow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.3fr) 70px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #1B222B;cursor:pointer}
+.lrow:hover{background:#13181F}
+.lrow .rk{font-family:'Fraunces',serif;font-weight:700;color:var(--pink);font-size:1.2rem}
+.lrow .nm{font-weight:600;color:#fff}
+.lrow .nm small{display:block;color:var(--lightgray);font-weight:400}
+.stack{display:flex;height:18px;background:#1B222B}
+.stack div{height:100%}
+.lrow .pc{text-align:right;font-weight:700;white-space:nowrap}
+@media(max-width:600px){.lrow{grid-template-columns:30px minmax(0,1fr) 60px}.lrow .stack{display:none}}
+</style>
+</head>
+<body>
+
+<div class="ballot">
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html">Intro to <b>AI</b> in Business</a>
+    <h1>Would you <b>fund</b> it?</h1>
+    <p class="sub">MIS 201 pitch day. Vote after each team's questions. Your vote is anonymous, and you can change it until the next team starts.</p>
+  </div></header>
+  <main class="wrap">
+    <h2><span class="n">1</span>Which team just pitched?</h2>
+    <div class="slots" id="slots"></div>
+
+    <h2><span class="n">2</span>Your call</h2>
+    <div class="choices" id="choices"></div>
+
+    <h2><span class="n">3</span>Feedback for the team <span style="font-family:Inter;font-size:.85rem;font-weight:400;color:var(--gray)">(optional)</span></h2>
+    <label for="good">The strongest part <span>· one sentence</span></label>
+    <textarea id="good" maxlength="200"></textarea>
+    <label for="ask">One question or fix <span>· one sentence</span></label>
+    <textarea id="ask" maxlength="200"></textarea>
+
+    <div class="send">
+      <button class="btn" id="sendBtn" disabled>Send my vote</button>
+      <span class="msg" id="msg" role="status" aria-live="polite"></span>
+    </div>
+    <p class="note">Don't vote on your own team. Feedback goes to the team, so keep it the kind you'd want to get (see the <a href="rules.html" style="color:var(--pinktext)">Rules</a>). Votes pass through a free public relay (ntfy.sh), so don't type anything private.</p>
+  </main>
+</div>
+
+<div class="board">
+  <div class="wrap">
+    <div class="bar-top">
+      <div class="url">Vote at <b>prof-califf.github.io/intro-to-ai/pitch-vote.html</b></div>
+      <div class="status"><span class="dot" id="dot"></span><span id="stat">Connecting to the relay…</span></div>
+    </div>
+    <section class="now">
+      <div>
+        <div class="eyebrow" id="nowSlot">Slot 1</div>
+        <h1 id="nowName">Team</h1>
+        <div class="nav2">
+          <button class="btn" id="prev">← Previous team</button>
+          <button class="btn" id="next">Next team →</button>
+        </div>
+        <div class="big" id="big"></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <aside class="side">
+        <div class="hands">
+          <h3>Hand count</h3>
+          <p style="font-size:.85rem;color:var(--lightgray)">For anyone who can't vote online. Added to the totals.</p>
+          <div id="hands"></div>
+        </div>
+        <div class="fb">
+          <h3>Feedback <span id="fbCount" style="color:var(--lightgray);font-family:Inter;font-size:.85rem;font-weight:400"></span></h3>
+          <div class="tools">
+            <button class="btn" id="fbToggle" aria-pressed="false">Show on screen</button>
+            <button class="btn" id="copyAll">Copy all feedback</button>
+            <button class="btn" id="reset">Clear test votes</button>
+          </div>
+          <ul id="fbList" hidden></ul>
+          <span class="status" id="copyMsg" role="status" aria-live="polite" style="margin-top:8px"></span>
+        </div>
+      </aside>
+    </section>
+    <section class="lb">
+      <h2>The funding board</h2>
+      <div id="lb"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const TOPIC = 'mis201-pitch-0e1f0cdd3d57';
+const RELAY = 'https://ntfy.sh/' + TOPIC;
+const TEAMS = [
+  'Class schedule optimizer',
+  'AI job market trend predictor',
+  'Learning skills for elementary classrooms',
+  'Algorithmic pre-downloader for offline times',
+  'Medical assistant agent',
+  'Shop inventory management',
+  'MISO Street Planner',
+  'Campus Match',
+  'AI coach for exercise form',
+  'Slot 10 team'
+];
+const CH = [
+  {k:'fund', label:'Fund it', hint:'I would put money in as pitched.', col:'var(--fund)'},
+  {k:'fix', label:'Fund it, with fixes', hint:'Good idea, but fix something first.', col:'var(--fix)'},
+  {k:'pass', label:'Pass', hint:'Not convinced yet.', col:'var(--pass)'}
+];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const $ = id => document.getElementById(id);
+const clean = (s, n) => String(s == null ? '' : s).replace(/\s+/g,' ').trim().slice(0, n);
+
+/* ---------- ballot ---------- */
+function ballot(){
+  let dev = store.get('pv-dev', null);
+  if(!dev){ dev = Math.random().toString(36).slice(2,12); store.set('pv-dev', dev); }
+  const sent = store.get('pv-sent', {});
+  let slot = null, choice = null;
+
+  function drawSlots(){
+    $('slots').innerHTML = '';
+    TEAMS.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.className = 'slot'; b.type = 'button';
+      b.setAttribute('aria-pressed', slot === i+1);
+      const s = document.createElement('small'); s.textContent = 'Slot ' + (i+1);
+      const n = document.createElement('span'); n.textContent = t;
+      b.append(s, n);
+      if(sent[i+1]){ const d = document.createElement('i'); d.className='done'; d.textContent='voted ✓'; b.append(d); }
+      b.onclick = () => { slot = i+1; choice = sent[slot] || null; $('msg').textContent=''; drawSlots(); drawChoices(); ready(); };
+      $('slots').append(b);
+    });
+  }
+  function drawChoices(){
+    $('choices').innerHTML = '';
+    CH.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'choice'; b.type = 'button';
+      b.setAttribute('aria-pressed', choice === c.k);
+      b.innerHTML = '<span class="sw"></span><span><b></b><em></em></span>';
+      b.querySelector('.sw').style.background = c.col;
+      b.querySelector('b').textContent = c.label;
+      b.querySelector('em').textContent = c.hint;
+      b.onclick = () => { choice = c.k; drawChoices(); ready(); };
+      $('choices').append(b);
+    });
+  }
+  function ready(){
+    $('sendBtn').disabled = !(slot && choice);
+    $('sendBtn').textContent = slot && sent[slot] ? 'Update my vote' : 'Send my vote';
+  }
+  async function post(body){
+    const r = await fetch(RELAY, {method:'POST', body});
+    if(!r.ok) throw r.status;
+  }
+  $('sendBtn').onclick = async () => {
+    const body = JSON.stringify({v:1, d:dev, s:slot, c:choice, g:clean($('good').value,200), q:clean($('ask').value,200), t:Date.now()});
+    $('sendBtn').disabled = true; $('msg').className='msg'; $('msg').textContent = 'Sending…';
+    try{ await post(body); }
+    catch(e){
+      await new Promise(r => setTimeout(r, 1200 + Math.random()*1500));
+      try{ await post(body); }
+      catch(e2){
+        $('msg').className='msg bad';
+        $('msg').textContent = e2 === 429 ? 'The relay is busy. Wait a few seconds and try again, or vote by hand when asked.' : "That didn't go through. Try again, or vote by hand when asked.";
+        ready(); return;
+      }
+    }
+    sent[slot] = choice; store.set('pv-sent', sent);
+    $('msg').className='msg ok'; $('msg').textContent = 'Got it. Thanks!';
+    $('good').value=''; $('ask').value='';
+    drawSlots(); ready();
+  };
+  drawSlots(); drawChoices();
+}
+
+/* ---------- projector board ---------- */
+function board(){
+  document.body.classList.add('screen');
+  let cur = store.get('pv-cur', 1);
+  let resetAt = store.get('pv-reset', 0);
+  let hands = store.get('pv-hands', {});
+  let showFb = false;
+  const votes = new Map(); // dev|slot -> vote
+  const seen = new Set();
+
+  function tally(s){
+    const t = {fund:0, fix:0, pass:0, online:0, fb:[]};
+    votes.forEach(v => { if(v.s === s){ t[v.c]++; t.online++; if(v.g || v.q) t.fb.push(v); } });
+    const h = hands[s] || {};
+    CH.forEach(c => t[c.k] += (h[c.k] || 0));
+    t.total = t.fund + t.fix + t.pass;
+    return t;
+  }
+  const pct = (n, d) => d ? Math.round(100*n/d) : 0;
+
+  function draw(){
+    const t = tally(cur);
+    $('nowSlot').textContent = 'Slot ' + cur + ' of ' + TEAMS.length + ' · ' + t.total + (t.total === 1 ? ' vote' : ' votes');
+    $('nowName').textContent = TEAMS[cur-1];
+    $('big').innerHTML = '';
+    CH.forEach(c => {
+      const row = document.createElement('div'); row.className = 'brow';
+      row.innerHTML = '<div class="lab"></div><div class="track"><div class="fill"></div></div><div class="num"></div>';
+      row.querySelector('.lab').textContent = c.label;
+      const f = row.querySelector('.fill'); f.style.background = c.col;
+      row.querySelector('.num').innerHTML = pct(t[c.k], t.total) + '%<small></small>';
+      row.querySelector('small').textContent = t[c.k] + (t[c.k] === 1 ? ' vote' : ' votes');
+      $('big').append(row);
+      requestAnimationFrame(() => f.style.width = pct(t[c.k], t.total) + '%');
+    });
+    if(!t.total){ $('verdict').textContent = 'Waiting for votes…'; }
+    else {
+      const yes = t.fund + t.fix;
+      $('verdict').innerHTML = '';
+      const b = document.createElement('b');
+      b.textContent = yes > t.pass ? 'The room funds it' : yes === t.pass ? 'Split room' : 'The room passes';
+      $('verdict').append(b, document.createTextNode(' · ' + pct(yes, t.total) + '% would put money in'));
+    }
+    // hands
+    $('hands').innerHTML = '';
+    CH.forEach(c => {
+      const h = (hands[cur] || {})[c.k] || 0;
+      const r = document.createElement('div'); r.className = 'hrow';
+      r.innerHTML = '<span></span><button aria-label="minus">−</button><output></output><button aria-label="plus">+</button>';
+      r.querySelector('span').textContent = c.label;
+      r.querySelector('output').textContent = h;
+      const set = d => { hands[cur] = hands[cur] || {}; hands[cur][c.k] = Math.max(0, h + d); store.set('pv-hands', hands); draw(); };
+      r.querySelectorAll('button')[0].onclick = () => set(-1);
+      r.querySelectorAll('button')[1].onclick = () => set(1);
+      $('hands').append(r);
+    });
+    // feedback
+    $('fbCount').textContent = '· ' + t.fb.length + ' for this team';
+    $('fbList').hidden = !showFb;
+    $('fbList').innerHTML = '';
+    t.fb.slice().sort((a,b) => b.t - a.t).forEach(v => {
+      const li = document.createElement('li');
+      const tag = document.createElement('i'); tag.textContent = (CH.find(c => c.k === v.c) || {}).label || '';
+      li.append(tag);
+      if(v.g){ const p = document.createElement('div'); p.textContent = 'Strongest: ' + v.g; li.append(p); }
+      if(v.q){ const p = document.createElement('div'); p.textContent = 'Question or fix: ' + v.q; li.append(p); }
+      $('fbList').append(li);
+    });
+    // leaderboard
+    const rows = TEAMS.map((n, i) => ({s:i+1, n, t:tally(i+1)})).filter(r => r.t.total)
+      .sort((a,b) => (b.t.fund+b.t.fix)/b.t.total - (a.t.fund+a.t.fix)/a.t.total || b.t.fund/b.t.total - a.t.fund/a.t.total);
+    $('lb').innerHTML = '';
+    if(!rows.length){ const p = document.createElement('p'); p.style.color='var(--lightgray)'; p.textContent='No votes yet. Teams show up here once the room votes.'; $('lb').append(p); }
+    rows.forEach((r, i) => {
+      const d = document.createElement('div'); d.className = 'lrow';
+      d.innerHTML = '<span class="rk"></span><span class="nm"><small></small></span><div class="stack"></div><span class="pc"></span>';
+      d.querySelector('.rk').textContent = i+1;
+      d.querySelector('.nm').prepend(document.createTextNode(r.n));
+      d.querySelector('small').textContent = 'Slot ' + r.s + ' · ' + r.t.total + ' votes';
+      CH.forEach(c => { const s = document.createElement('div'); s.style.background = c.col; s.style.width = pct(r.t[c.k], r.t.total) + '%'; d.querySelector('.stack').append(s); });
+      d.querySelector('.pc').textContent = pct(r.t.fund + r.t.fix, r.t.total) + '%';
+      d.onclick = () => go(r.s);
+      $('lb').append(d);
+    });
+  }
+  function go(s){ cur = Math.min(TEAMS.length, Math.max(1, s)); store.set('pv-cur', cur); draw(); window.scrollTo({top:0}); }
+  $('prev').onclick = () => go(cur - 1);
+  $('next').onclick = () => go(cur + 1);
+  document.addEventListener('keydown', e => {
+    if(e.target.closest('textarea,input')) return;
+    if(e.key === 'ArrowRight') go(cur + 1);
+    if(e.key === 'ArrowLeft') go(cur - 1);
+  });
+  $('fbToggle').onclick = () => { showFb = !showFb; $('fbToggle').setAttribute('aria-pressed', showFb); $('fbToggle').textContent = showFb ? 'Hide from screen' : 'Show on screen'; draw(); };
+  $('reset').onclick = () => {
+    if(!confirm('Clear every vote and hand count received so far? Use this after testing, before class.')) return;
+    resetAt = Date.now(); store.set('pv-reset', resetAt); hands = {}; store.set('pv-hands', hands); votes.clear(); draw();
+  };
+  $('copyAll').onclick = async () => {
+    const lines = [];
+    TEAMS.forEach((n, i) => {
+      const t = tally(i+1); if(!t.total) return;
+      lines.push('Slot ' + (i+1) + ': ' + n);
+      lines.push('Votes: ' + t.fund + ' fund it, ' + t.fix + ' fund it with fixes, ' + t.pass + ' pass (' + t.total + ' total)');
+      t.fb.forEach(v => { if(v.g) lines.push('  Strongest: ' + v.g); if(v.q) lines.push('  Question or fix: ' + v.q); });
+      lines.push('');
+    });
+    try{ await navigator.clipboard.writeText(lines.join('\n') || 'No votes yet.'); $('copyMsg').textContent = 'Copied. Paste into a doc or Canvas.'; }
+    catch(e){ $('copyMsg').textContent = "Couldn't copy in this browser."; }
+  };
+
+  function take(raw){
+    let m; try{ m = JSON.parse(raw); }catch(e){ return; }
+    if(m.event !== 'message' || seen.has(m.id)) return;
+    seen.add(m.id);
+    let v; try{ v = JSON.parse(m.message); }catch(e){ return; }
+    const s = Number(v.s);
+    if(v.v !== 1 || !Number.isInteger(s) || s < 1 || s > TEAMS.length || !CH.some(c => c.k === v.c)) return;
+    const t = Number(v.t) || m.time * 1000;
+    if(m.time * 1000 < resetAt) return;
+    const key = clean(v.d, 20) + '|' + s;
+    const old = votes.get(key);
+    if(old && old.t > t) return;
+    votes.set(key, {s, c:v.c, g:clean(v.g,200), q:clean(v.q,200), t});
+    draw();
+  }
+  let drawn = false;
+  function connect(){
+    const es = new EventSource(RELAY + '/sse?since=all');
+    const timer = setTimeout(() => { $('dot').className='dot off'; $('stat').textContent = "Can't reach the relay. Use the hand count."; }, 10000);
+    es.onopen = () => { clearTimeout(timer); $('dot').className='dot on'; $('stat').textContent = 'Live'; };
+    es.onmessage = e => { take(e.data); $('stat').textContent = 'Live · ' + votes.size + ' online votes'; };
+    es.onerror = () => { $('dot').className='dot off'; $('stat').textContent = 'Reconnecting… (hand count still works)'; };
+  }
+  draw(); connect();
+}
+
+if(location.hash === '#screen') board(); else ballot();
+window.addEventListener('hashchange', () => location.reload());
+}
+</script>
+</body>
+</html>
