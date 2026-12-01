@@ -197,7 +197,7 @@ const TEAMS = [
 const CH = [
   {k:'fund', label:'Fund it', hint:'I would put money in as pitched.', col:'var(--fund)'},
   {k:'fix', label:'Fund it, with fixes', hint:'Good idea, but fix something first.', col:'var(--fix)'},
-  {k:'pass', label:'Pass', hint:'Not convinced yet.', col:'var(--pass)'}
+  {k:'pass', label:"Don't fund it", hint:'Not convinced yet.', col:'var(--pass)'}
 ];
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -309,7 +309,7 @@ function board(){
       const yes = t.fund + t.fix;
       $('verdict').innerHTML = '';
       const b = document.createElement('b');
-      b.textContent = yes > t.pass ? 'The room funds it' : yes === t.pass ? 'Split room' : 'The room passes';
+      b.textContent = yes > t.pass ? 'The room funds it' : yes === t.pass ? 'Split room' : "The room doesn't fund it";
       $('verdict').append(b, document.createTextNode(' · ' + pct(yes, t.total) + '% would put money in'));
     }
     // hands
@@ -372,7 +372,7 @@ function board(){
     TEAMS.forEach((n, i) => {
       const t = tally(i+1); if(!t.total) return;
       lines.push('Slot ' + (i+1) + ': ' + n);
-      lines.push('Votes: ' + t.fund + ' fund it, ' + t.fix + ' fund it with fixes, ' + t.pass + ' pass (' + t.total + ' total)');
+      lines.push('Votes: ' + t.fund + ' fund it, ' + t.fix + ' fund it with fixes, ' + t.pass + ' don\'t fund it (' + t.total + ' total)');
       t.fb.forEach(v => { if(v.g) lines.push('  Strongest: ' + v.g); if(v.q) lines.push('  Question or fix: ' + v.q); });
       lines.push('');
     });
