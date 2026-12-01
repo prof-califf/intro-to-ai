@@ -34,10 +34,14 @@ h2 .n{color:var(--pinktext);margin-right:8px}
 .slot .done{position:absolute;top:8px;right:10px;font-size:.75rem;color:var(--pinktext);font-weight:700}
 .choices{display:grid;gap:10px}
 .choice{display:flex;gap:14px;align-items:center;padding:16px 18px;border:2px solid var(--rule);background:#fff;cursor:pointer;text-align:left;min-height:64px}
-.choice .sw{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid var(--ink)}
+.choice .sw{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid var(--gray);background:#fff;display:grid;place-items:center}
+.choice .sw::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--pink);transform:scale(0);transition:transform .15s ease}
+.choice[aria-pressed=true] .sw{border-color:var(--pink)}
+.choice[aria-pressed=true] .sw::after{transform:scale(1)}
+.choice:hover{border-color:var(--gray)}
 .choice b{display:block;font-size:1.05rem}
 .choice em{font-style:normal;color:var(--gray);font-size:.88rem}
-.choice[aria-pressed=true]{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.choice[aria-pressed=true]{border-color:var(--pink);background:#FFF2F7}
 label{display:block;font-weight:600;margin:16px 0 6px}
 label span{font-weight:400;color:var(--gray)}
 textarea{width:100%;padding:12px;border:1px solid var(--rule);background:#fff;font-size:16px;min-height:70px;resize:vertical}
@@ -74,7 +78,7 @@ body.screen .board{display:block}
 .brow .lab{font-weight:700;font-size:1.15rem}
 .track{height:46px;background:#1B222B;position:relative;overflow:hidden}
 .fill{height:100%;width:0;transition:width .6s ease}
-@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+@media(prefers-reduced-motion:reduce){.fill,.choice .sw::after{transition:none}}
 .brow .num{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;text-align:right;white-space:nowrap}
 .brow .num small{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--lightgray);display:block;font-weight:500}
 .verdict{margin-top:24px;font-family:'Fraunces',serif;font-size:clamp(1.4rem,3vw,2rem);color:#fff}
@@ -230,7 +234,6 @@ function ballot(){
       b.className = 'choice'; b.type = 'button';
       b.setAttribute('aria-pressed', choice === c.k);
       b.innerHTML = '<span class="sw"></span><span><b></b><em></em></span>';
-      b.querySelector('.sw').style.background = c.col;
       b.querySelector('b').textContent = c.label;
       b.querySelector('em').textContent = c.hint;
       b.onclick = () => { choice = c.k; drawChoices(); ready(); };
