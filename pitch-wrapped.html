@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch Day, Wrapped | MIS 201</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a year-end music recap, loud and playful. IDEA: swipeable story cards.
+   PICTURE: each card is one big stat. COLOUR: black and bright green, with lilac, pink, orange, lime cards.
+   TYPE: Figtree 900 for stats. LAYOUT: one card at a time, swipe or arrow keys. */
+:root{--black:#121212;--green:#1ED760;--lilac:#C4B0FF;--pink:#FF7EB6;--orange:#FF7A45;--lime:#E9FF70;--white:#fff;--gray:#B3B3B3}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--black);color:var(--white);display:flex;flex-direction:column;overflow-x:clip}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);font-weight:700;font-size:.9rem}
+.top a{color:var(--white);text-decoration:none}
+.top a b{color:var(--green)}
+.dots{display:flex;gap:4px;padding:0 max(4vw,16px)}
+.dots span{flex:1;height:4px;border-radius:2px;background:#3a3a3a;transition:background .3s}
+.dots span.on{background:var(--white)}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:16px max(calc(50vw - 230px),16px);scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(460px,calc(100vw - 32px));scroll-snap-align:center;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:min(720px,calc(100vh - 150px));position:relative;overflow:hidden}
+.card>*{position:relative;z-index:1}
+.k{font-weight:700;font-size:.95rem;letter-spacing:.01em;opacity:.85}
+h1,h2{font-weight:900;line-height:.98;letter-spacing:-.02em}
+h1{font-size:clamp(3rem,13vw,4.6rem)}
+h2{font-size:clamp(2rem,8vw,2.8rem)}
+.huge{font-weight:900;font-size:clamp(5.5rem,30vw,9rem);line-height:.85;letter-spacing:-.04em}
+p{font-size:1.08rem;line-height:1.45;font-weight:500}
+.q{font-size:1.25rem;font-weight:700;line-height:1.3}
+.small{font-size:.85rem;opacity:.8;font-weight:500}
+.g{background:var(--green);color:var(--black)}
+.b{background:#1f1f1f;color:var(--white)}
+.l{background:var(--lilac);color:var(--black)}
+.p{background:var(--pink);color:var(--black)}
+.o{background:var(--orange);color:var(--black)}
+.y{background:var(--lime);color:var(--black)}
+.blob{position:absolute;border-radius:50%;z-index:0;opacity:.9}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;margin-top:14px}
+.row b{font-size:1.05rem}
+.row span{font-weight:900;font-size:1.4rem;white-space:nowrap}
+.track{grid-column:1/-1;height:16px;border-radius:8px;background:rgba(0,0,0,.15)}
+.b .track{background:#333}
+.fill{height:100%;border-radius:8px;background:currentColor;width:0;transition:width .9s ease}
+.card.seen .fill{width:var(--w)}
+ol.rank{list-style:none;counter-reset:r}
+ol.rank li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #333;font-weight:700}
+ol.rank li::before{content:counter(r);font-weight:900;color:var(--green);font-size:1.2rem}
+ol.rank li span{font-weight:900;white-space:nowrap}
+ol.rank li:first-child{font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:2px solid currentColor;border-radius:999px;padding:6px 14px;font-weight:700}
+.combo{margin-top:12px;font-weight:700;font-size:1.05rem;line-height:1.35}
+.combo div{padding:9px 0;border-bottom:2px solid rgba(0,0,0,.15)}
+.combo i{font-style:normal;font-weight:900}
+.nav{display:flex;justify-content:center;gap:12px;padding:6px 0 18px}
+.nav button{font:inherit;font-weight:700;background:var(--white);color:var(--black);border:0;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:44px}
+.nav button:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.fill,.dots span{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">Intro to <b>AI</b> in Business</a><span>Pitch Day · Dec 2, 2026</span></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+
+<main class="deck" id="deck" tabindex="0" aria-label="Pitch Day recap, swipe or use arrow keys">
+
+  <section class="card g">
+    <div class="blob" style="width:340px;height:340px;background:var(--black);right:-120px;top:-90px;opacity:1"></div>
+    <div class="blob" style="width:180px;height:180px;background:var(--pink);right:60px;top:150px"></div>
+    <div class="k" style="color:var(--white)">MIS 201 · Fall 2026</div>
+    <div>
+      <h1>Pitch Day, Wrapped</h1>
+      <p style="margin-top:16px">The inaugural class of MIS 201. Nine pitches, one afternoon, and every vote and comment you typed.</p>
+    </div>
+    <div class="k">Swipe →</div>
+  </section>
+
+  <section class="card b">
+    <div class="k" style="color:var(--green)">You showed up</div>
+    <div>
+      <div class="huge" style="color:var(--green)">335</div>
+      <h2>votes cast</h2>
+    </div>
+    <div>
+      <p class="q">9 teams pitched.<br>121 comments typed.</p>
+      <p class="small" style="margin-top:8px">66 on a team's strongest part, 55 questions or fixes.</p>
+    </div>
+  </section>
+
+  <section class="card l">
+    <div class="k">The room's mood</div>
+    <h2>You were generous with your money.</h2>
+    <div>
+      <div class="row"><b>Fund it</b><span>52%</span><div class="track"><div class="fill" style="--w:52%"></div></div></div>
+      <div class="row"><b>Fund it, with fixes</b><span>31%</span><div class="track"><div class="fill" style="--w:31%"></div></div></div>
+      <div class="row"><b>Don't fund it</b><span>17%</span><div class="track"><div class="fill" style="--w:17%"></div></div></div>
+      <p class="small" style="margin-top:14px">175, 103, and 57 votes. Counting both kinds of "fund," at least 74% of the room backed every team.</p>
+    </div>
+  </section>
+
+  <section class="card p">
+    <div class="blob" style="width:260px;height:260px;background:var(--black);left:-90px;bottom:-110px;opacity:1"></div>
+    <div class="k">Your top pitch</div>
+    <div>
+      <h1>Campus Match</h1>
+      <div class="huge" style="margin-top:10px">95%</div>
+      <p class="q">would fund it. 84% would fund it exactly as pitched.</p>
+    </div>
+    <p class="q" style="color:var(--white)">"Y'all don't need funding it already works!"</p>
+  </section>
+
+  <section class="card b">
+    <div class="k" style="color:var(--green)">Your top 9</div>
+    <ol class="rank">
+      <li>Campus Match<span>95%</span></li>
+      <li>MISO Street Planner<span>85%</span></li>
+      <li>Medical assistant agent<span>84%</span></li>
+      <li>AI job market trend predictor<span>83%</span></li>
+      <li>Class schedule optimizer<span>82%</span></li>
+      <li>Learning skills for elementary classrooms<span>81%</span></li>
+      <li>Shop inventory management<span>81%</span></li>
+      <li>Offline pre-downloader<span>79%</span></li>
+      <li>AI coach for exercise form<span>74%</span></li>
+    </ol>
+    <p class="small">Share of the room who would fund it, as pitched or with fixes.</p>
+  </section>
+
+  <section class="card o">
+    <div class="k">Most "fix it first"</div>
+    <div>
+      <h2>Learning skills for elementary classrooms</h2>
+      <div class="huge" style="margin-top:12px">41%</div>
+      <p class="q">voted "Fund it, with fixes." That tied the straight "Fund it" votes, 15 to 15.</p>
+    </div>
+    <p>You believed in it, with conditions. The AI job market trend predictor was right behind at 40%.</p>
+  </section>
+
+  <section class="card y">
+    <div class="k">Your #1 reason to love a pitch</div>
+    <div class="huge">Time.</div>
+    <div>
+      <p class="q">"it takes 2+ hours to complete"</p>
+      <p class="q" style="margin-top:10px">"Would save lots of time"</p>
+      <p class="q" style="margin-top:10px">"Quicker job application process"</p>
+      <p class="small" style="margin-top:14px">Demos came next. The exercise coach's live camera and Campus Match's working website got the most excited comments: "I actually want this for myself."</p>
+    </div>
+  </section>
+
+  <section class="card b">
+    <div class="k" style="color:var(--green)">Your top question genres</div>
+    <h2>Then you got tough.</h2>
+    <div style="color:var(--green)">
+      <div class="row"><b style="color:#fff">Will it actually work?</b><span>~1 in 4</span><div class="track"><div class="fill" style="--w:100%"></div></div></div>
+      <div class="row"><b style="color:#fff">Who pays, who gets hurt?</b><span>~1 in 4</span><div class="track"><div class="fill" style="--w:100%"></div></div></div>
+      <div class="row"><b style="color:#fff">Where's the human?</b><span>~1 in 8</span><div class="track"><div class="fill" style="--w:55%"></div></div></div>
+      <div class="row"><b style="color:#fff">Ideas to go bigger</b><span>~1 in 8</span><div class="track"><div class="fill" style="--w:55%"></div></div></div>
+      <div class="row"><b style="color:#fff">Responsible? Fair?</b><span>~1 in 10</span><div class="track"><div class="fill" style="--w:45%"></div></div></div>
+      <div class="row"><b style="color:#fff">The data · already exists?</b><span>~1 in 12 each</span><div class="track"><div class="fill" style="--w:36%"></div></div></div>
+    </div>
+    <p class="small">About 48 real questions, sorted by hand, so the counts are rough.</p>
+  </section>
+
+  <section class="card g">
+    <div class="k">The question every founder hears</div>
+    <h2>"Doesn't this already exist?"</h2>
+    <div>
+      <div class="chips"><span>YouTube Premium</span><span>Carfax</span><span>WIN</span><span>WWU advisors</span></div>
+      <p style="margin-top:16px">The best answer: show what your version does that the others can't.</p>
+    </div>
+  </section>
+
+  <section class="card l">
+    <div class="k">Built from building blocks</div>
+    <h2>You remixed what exists and challenged the status quo.</h2>
+    <div class="combo">
+      <div>Degree Works + Rate My Professor <i>→ schedule optimizer</i></div>
+      <div>YouTube + your habits <i>→ offline pre-downloader</i></div>
+      <div>Crash data + a map <i>→ MISO Street Planner</i></div>
+      <div>Campus events + your calendar <i>→ Campus Match</i></div>
+    </div>
+    <p class="small">You went after registration marathons, one-size-fits-all teaching, and the way cities pick which roads to fix.</p>
+  </section>
+
+  <section class="card b">
+    <div class="blob" style="width:300px;height:300px;background:var(--green);right:-110px;top:-110px"></div>
+    <div class="k" style="color:var(--black)">Your MIS 201 personality</div>
+    <div>
+      <h1 style="color:var(--green)">The Skeptical Investor</h1>
+      <p style="margin-top:16px">You liked the ideas and pushed on them anyway. Will it work? Where's the human? Who's accountable? Who pays? Those are the questions we asked all quarter, and today you asked them of each other.</p>
+    </div>
+    <p class="small">Rare. Only one class has ever earned it.</p>
+  </section>
+
+  <section class="card p">
+    <div class="k">That's a wrap</div>
+    <div>
+      <h1>Well done.</h1>
+      <p class="q" style="margin-top:14px">Thanks for a great first run of this course.</p>
+    </div>
+    <div>
+      <p><b>Final exam:</b> Thursday, Dec 10, 10:30 a.m., our classroom</p>
+      <p style="margin-top:6px"><b>Paper and reflection:</b> Friday, Dec 4, 11:59 p.m.</p>
+      <p class="small" style="margin-top:14px">Prof. Califf · Votes and comments from the anonymous pitch day ballot.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="nav">
+  <button id="prev" type="button" aria-label="Previous card">← Back</button>
+  <button id="next" type="button" aria-label="Next card">Next →</button>
+</div>
+
+<script>
+{
+const deck = document.getElementById('deck');
+const cards = [...deck.querySelectorAll('.card')];
+const dots = document.getElementById('dots');
+dots.innerHTML = cards.map(() => '<span></span>').join('');
+const ds = [...dots.children];
+let cur = 0;
+function mark(i){
+  cur = i;
+  ds.forEach((d, j) => d.classList.toggle('on', j <= i));
+  cards[i].classList.add('seen');
+  document.getElementById('prev').disabled = i === 0;
+  document.getElementById('next').disabled = i === cards.length - 1;
+}
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting && e.intersectionRatio > .6) mark(cards.indexOf(e.target)); });
+}, {root: deck, threshold: [.6]});
+cards.forEach(c => io.observe(c));
+function go(i){ i = Math.max(0, Math.min(cards.length - 1, i)); cards[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); }
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight'){ e.preventDefault(); go(cur + 1); }
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
+});
+mark(0);
+}
+</script>
+</body>
+</html>
