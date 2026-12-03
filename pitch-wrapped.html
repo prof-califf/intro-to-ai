@@ -21,10 +21,12 @@ body{font-family:'Figtree',system-ui,sans-serif;background:var(--black);color:va
 .dots{display:flex;gap:4px;padding:0 max(4vw,16px)}
 .dots span{flex:1;height:4px;border-radius:2px;background:#3a3a3a;transition:background .3s}
 .dots span.on{background:var(--white)}
-.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:16px max(calc(50vw - 230px),16px);scrollbar-width:none}
+.deck{flex:1;display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:16px max(calc(50vw - 230px),16px);scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(460px,calc(100vw - 32px));scroll-snap-align:center;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:min(720px,calc(100vh - 150px));position:relative;overflow:hidden}
 .card>*{position:relative;z-index:1}
+.card{opacity:.35;transform:scale(.94);transition:opacity .35s,transform .35s}
+.card.active{opacity:1;transform:none}
 .k{font-weight:700;font-size:.95rem;letter-spacing:.01em;opacity:.85}
 h1,h2{font-weight:900;line-height:.98;letter-spacing:-.02em}
 h1{font-size:clamp(3rem,13vw,4.6rem)}
@@ -61,11 +63,11 @@ ol.rank li:first-child{font-size:1.15rem}
 .nav button{font:inherit;font-weight:700;background:var(--white);color:var(--black);border:0;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:44px}
 .nav button:disabled{opacity:.3;cursor:default}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.fill,.dots span{transition:none}}
+@media(prefers-reduced-motion:reduce){.fill,.dots span,.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html">Intro to <b>AI</b> in Business</a><span>Pitch Day · Dec 2, 2026</span></div>
+<div class="top"><a href="index.html">Intro to <b>AI</b> in Business</a><a href="prototype-project.html">Back to the Project</a></div>
 <div class="dots" id="dots" aria-hidden="true"></div>
 
 <main class="deck" id="deck" tabindex="0" aria-label="Pitch Day recap, swipe or use arrow keys">
@@ -78,7 +80,7 @@ ol.rank li:first-child{font-size:1.15rem}
       <h1>Pitch Day, Wrapped</h1>
       <p style="margin-top:16px">The inaugural class of MIS 201. Nine pitches, one afternoon, and every vote and comment you typed.</p>
     </div>
-    <div class="k">Swipe →</div>
+    <div class="k">Swipe, or press → to start</div>
   </section>
 
   <section class="card b">
@@ -105,14 +107,14 @@ ol.rank li:first-child{font-size:1.15rem}
   </section>
 
   <section class="card p">
-    <div class="blob" style="width:260px;height:260px;background:var(--black);left:-90px;bottom:-110px;opacity:1"></div>
-    <div class="k">Your top pitch</div>
+    <div class="blob" style="width:260px;height:260px;background:var(--black);right:-100px;top:-120px;opacity:1"></div>
+    <div class="k" style="color:var(--white)">Your top pitch</div>
     <div>
       <h1>Campus Match</h1>
       <div class="huge" style="margin-top:10px">95%</div>
       <p class="q">would fund it. 84% would fund it exactly as pitched.</p>
     </div>
-    <p class="q" style="color:var(--white)">"Y'all don't need funding it already works!"</p>
+    <p class="q">"Y'all don't need funding it already works!"</p>
   </section>
 
   <section class="card b">
@@ -229,20 +231,37 @@ function mark(i){
   cur = i;
   ds.forEach((d, j) => d.classList.toggle('on', j <= i));
   cards[i].classList.add('seen');
+  cards.forEach((c, j) => c.classList.toggle('active', j === i));
   document.getElementById('prev').disabled = i === 0;
   document.getElementById('next').disabled = i === cards.length - 1;
 }
-const io = new IntersectionObserver(es => {
-  es.forEach(e => { if(e.isIntersecting && e.intersectionRatio > .6) mark(cards.indexOf(e.target)); });
-}, {root: deck, threshold: [.6]});
-cards.forEach(c => io.observe(c));
-function go(i){ i = Math.max(0, Math.min(cards.length - 1, i)); cards[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); }
+function nearest(){
+  const mid = deck.scrollLeft + deck.clientWidth / 2;
+  let best = 0, bd = Infinity;
+  cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if(d < bd){ bd = d; best = i; } });
+  return best;
+}
+let t;
+deck.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => mark(nearest()), 90); }, {passive:true});
+function go(i){
+  i = Math.max(0, Math.min(cards.length - 1, i));
+  const c = cards[i];
+  deck.scrollTo({left: c.offsetLeft + c.offsetWidth / 2 - deck.clientWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  mark(i);
+}
 document.getElementById('prev').onclick = () => go(cur - 1);
 document.getElementById('next').onclick = () => go(cur + 1);
 document.addEventListener('keydown', e => {
   if(e.key === 'ArrowRight'){ e.preventDefault(); go(cur + 1); }
   if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
 });
+let wheelLock = 0;
+deck.addEventListener('wheel', e => {
+  if(Math.abs(e.deltaY) <= Math.abs(e.deltaX) || Math.abs(e.deltaY) < 15) return;
+  e.preventDefault();
+  const now = Date.now(); if(now < wheelLock) return;
+  wheelLock = now + 650; go(cur + (e.deltaY > 0 ? 1 : -1));
+}, {passive:false});
 mark(0);
 }
 </script>
