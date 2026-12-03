@@ -23,7 +23,7 @@ body{font-family:'Figtree',system-ui,sans-serif;background:var(--black);color:va
 .dots span.on{background:var(--white)}
 .deck{flex:1;display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:16px max(calc(50vw - 230px),16px);scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(460px,calc(100vw - 32px));scroll-snap-align:center;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:min(720px,calc(100vh - 150px));position:relative;overflow:hidden}
+.card{flex:0 0 min(460px,calc(100vw - 32px));scroll-snap-align:center;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:min(720px,calc(100vh - 150px));min-height:min(720px,calc(100dvh - 150px));position:relative;overflow:hidden}
 .card>*{position:relative;z-index:1}
 .card{opacity:.35;transform:scale(.94);transition:opacity .35s,transform .35s}
 .card.active{opacity:1;transform:none}
@@ -63,6 +63,22 @@ ol.rank li:first-child{font-size:1.15rem}
 .nav button{font:inherit;font-weight:700;background:var(--white);color:var(--black);border:0;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:44px}
 .nav button:disabled{opacity:.3;cursor:default}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:520px),(max-height:740px){
+  .top{padding:10px 16px;font-size:.82rem}
+  .deck{padding:10px 14px;gap:10px}
+  .card{flex-basis:calc(100vw - 28px);padding:20px 18px;border-radius:14px;min-height:calc(100vh - 118px);min-height:calc(100dvh - 118px)}
+  h1{font-size:clamp(2.3rem,10.5vw,3.3rem)}
+  h2{font-size:clamp(1.55rem,6.8vw,2.1rem)}
+  .huge{font-size:clamp(3.8rem,21vw,5.8rem)}
+  p{font-size:.98rem}
+  .q{font-size:1.05rem}
+  .row{margin-top:8px}.row b{font-size:.95rem}.row span{font-size:1.15rem}.track{height:12px}
+  ol.rank li{padding:4px 0;font-size:.92rem;grid-template-columns:26px minmax(0,1fr) auto}
+  ol.rank li:first-child{font-size:1rem}
+  .combo{font-size:.95rem}.combo div{padding:6px 0}
+  .chips span{padding:4px 12px;font-size:.92rem}
+  .nav{padding:4px 0 12px}.nav button{padding:10px 20px}
+}
 @media(prefers-reduced-motion:reduce){.fill,.dots span,.card{transition:none}}
 </style>
 </head>
@@ -190,7 +206,7 @@ ol.rank li:first-child{font-size:1.15rem}
   </section>
 
   <section class="card b">
-    <div class="blob" style="width:300px;height:300px;background:var(--green);right:-110px;top:-110px"></div>
+    <div class="blob" style="width:220px;height:220px;background:var(--green);right:-90px;bottom:-100px"></div>
     <div class="k" style="color:var(--green)">Your MIS 201 personality</div>
     <div>
       <p class="q" style="margin-bottom:10px">Your class's MIS 201 personality is...</p>
@@ -203,7 +219,7 @@ ol.rank li:first-child{font-size:1.15rem}
   <section class="card p">
     <div class="k">That's a wrap</div>
     <div>
-      <h1>Well done.</h1>
+      <h1>Well done!</h1>
       <p class="q" style="margin-top:14px">Thanks for a great first run of this course.</p>
     </div>
     <div>
