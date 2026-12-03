@@ -263,6 +263,9 @@ deck.addEventListener('wheel', e => {
   wheelLock = now + 650; go(cur + (e.deltaY > 0 ? 1 : -1));
 }, {passive:false});
 mark(0);
+function home(){ deck.scrollLeft = cards[0].offsetLeft + cards[0].offsetWidth / 2 - deck.clientWidth / 2; mark(0); }
+window.addEventListener('load', home);
+if(document.fonts) document.fonts.ready.then(home);
 }
 </script>
 </body>
