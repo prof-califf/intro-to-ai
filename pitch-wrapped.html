@@ -65,8 +65,8 @@ ol.rank li:first-child{font-size:1.15rem}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 @media(max-width:520px),(max-height:740px){
   .top{padding:10px 16px;font-size:.82rem}
-  .deck{padding:10px 14px;gap:10px}
-  .card{flex-basis:calc(100vw - 28px);padding:20px 18px;border-radius:14px;min-height:calc(100vh - 118px);min-height:calc(100dvh - 118px)}
+  .deck{padding:10px max(calc(50vw - 210px),14px);gap:10px}
+  .card{flex-basis:min(420px,calc(100vw - 28px));padding:20px 18px;border-radius:14px;min-height:calc(100vh - 118px);min-height:calc(100dvh - 118px)}
   h1{font-size:clamp(2.3rem,10.5vw,3.3rem)}
   h2{font-size:clamp(1.55rem,6.8vw,2.1rem)}
   .huge{font-size:clamp(3.8rem,21vw,5.8rem)}
