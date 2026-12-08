@@ -114,6 +114,7 @@ body.screen .board{display:block}
     <a class="brand" href="index.html">Intro to <b>AI</b> in Business</a>
     <h1>Would you <b>fund</b> it?</h1>
     <p class="sub">MIS 201 pitch day. Vote after each team's questions. Your vote is anonymous, and you can change it until the next team starts.</p>
+    <p class="sub" style="color:#fff;font-weight:600">Voting is closed. Pitch day was Wednesday, December 2. See the recap in <a href="pitch-wrapped.html" style="color:var(--pink)">Pitch Day, Wrapped</a>.</p>
   </div></header>
   <main class="wrap">
     <h2><span class="n">1</span>Which team just pitched?</h2>
@@ -129,7 +130,7 @@ body.screen .board{display:block}
     <textarea id="ask" maxlength="200"></textarea>
 
     <div class="send">
-      <button class="btn" id="sendBtn" disabled>Send my vote</button>
+      <button class="btn" id="sendBtn" disabled aria-disabled="true">Voting closed</button>
       <span class="msg" id="msg" role="status" aria-live="polite"></span>
     </div>
     <p class="note">Don't vote on your own team. Feedback goes to the team, so keep it the kind you'd want to get (see the <a href="rules.html" style="color:var(--pinktext)">Rules</a>). Votes pass through a free public relay (ntfy.sh), so don't type anything private.</p>
@@ -181,7 +182,7 @@ body.screen .board{display:block}
 <script>
 {
 const TOPIC = 'mis201-pitch-0e1f0cdd3d57';
-const RELAY = 'https://ntfy.sh/' + TOPIC;
+const RELAY = null; // voting closed after pitch day (Dec 2, 2026); nothing is sent or read
 const TEAMS = [
   'Class schedule optimizer',
   'AI job market trend predictor',
@@ -241,12 +242,11 @@ function ballot(){
     });
   }
   function ready(){
-    $('sendBtn').disabled = !(slot && choice);
-    $('sendBtn').textContent = slot && sent[slot] ? 'Update my vote' : 'Send my vote';
+    $('sendBtn').disabled = true;
+    $('sendBtn').textContent = 'Voting closed';
   }
   async function post(body){
-    const r = await fetch(RELAY, {method:'POST', body});
-    if(!r.ok) throw r.status;
+    throw 'closed';
   }
   $('sendBtn').onclick = async () => {
     const body = JSON.stringify({v:1, d:dev, s:slot, c:choice, g:clean($('good').value,200), q:clean($('ask').value,200), t:Date.now()});
@@ -397,6 +397,7 @@ function board(){
   }
   let drawn = false;
   function connect(){
+    $('dot').className='dot off'; $('stat').textContent = 'Voting is closed.'; return;
     const es = new EventSource(RELAY + '/sse?since=all');
     const timer = setTimeout(() => { $('dot').className='dot off'; $('stat').textContent = "Can't reach the relay. Use the hand count."; }, 10000);
     es.onopen = () => { clearTimeout(timer); $('dot').className='dot on'; $('stat').textContent = 'Live'; };

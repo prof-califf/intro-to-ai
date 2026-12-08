@@ -805,7 +805,7 @@ ul.ideas li{margin:8px 0}
   function render(){var el=$('mn-board'); el.innerHTML=''; var box=over?null:getBox(board);
     board.forEach(function(c,i){var btn=document.createElement('button'); btn.type='button'; btn.className='mn-cell'+(c==='X'?' x':c==='O'?' o':''); btn.setAttribute('aria-label','Square '+(i+1)+(c?': '+c:': empty'));
       btn.textContent=c; if(c||over||!human)btn.disabled=true;
-      if(!c&&!over&&box){var bd=document.createElement('span'); bd.className='bd'; bd.textContent=box[i]; btn.appendChild(bd);}
+      if(!c&&!over&&box){var bd=document.createElement('span'); bd.className='bd'; bd.textContent=box[i]; btn.appendChild(bd); btn.setAttribute('aria-label',box[i]+' beads, square '+(i+1)+', empty');}
       btn.addEventListener('click',function(){humanMove(i);}); el.appendChild(btn);});}
   function finish(res){over=true; learn(res); record(res); render();
     $('mn-msg').textContent=res==='X'?'Mini-AlphaGo won. Every move it made just gained three beads.':res==='draw'?'A draw. Its moves each gained one bead.':'Human won. Every move Mini-AlphaGo made just lost a bead. Press New game and beat it again.';}

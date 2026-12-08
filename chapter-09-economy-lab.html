@@ -768,8 +768,8 @@ table.risk td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-alig
     <div class="step"><span class="sn">d</span><p>Click <strong>Code Tool</strong> at the top left and rename it <strong>Job Board</strong>. The agent reads the name and description to decide when to use the tool, so don't skip this. Click the <strong>X</strong>.</p></div>
   </div>
   <p><strong>What the two boxes are for.</strong> Every tool you add has two parts. The <strong>description</strong> is written for the agent, not for you: it says what the tool does and when to use it, and the agent reads it to decide whether this tool fits the step it's on. A vague description means the agent calls the wrong tool, or never calls the right one. The <strong>JavaScript</strong> is what the tool hands back when the agent does call it. Here that's fixed text standing in for a live job site, so everyone in the room works from the same six postings.</p>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-desc-jobs">Tool description: Job Board</span><button type="button" class="copy" data-target="t-desc-jobs" aria-describedby="l-desc-jobs">Copy</button></div><pre id="t-desc-jobs">Call this tool to read the current job postings. Use it whenever you need to find, rank, or compare jobs, or to see what a specific posting asks for. Input: anything, such as a posting ID or "all". Returns: every current posting with its ID, title, company, location, pay, dates, and requirements. Only use information this tool returns.</pre></div>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-js-jobs">JavaScript: Job Board (six postings)</span><button type="button" class="copy" data-target="t-js-jobs" aria-describedby="l-js-jobs">Copy</button></div><pre id="t-js-jobs">return `JOB BOARD: postings as of November 18, 2026
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-desc-jobs">Tool description: Job Board</span><button type="button" class="copy" data-target="t-desc-jobs" aria-describedby="l-desc-jobs">Copy</button></div><pre id="t-desc-jobs" tabindex="0">Call this tool to read the current job postings. Use it whenever you need to find, rank, or compare jobs, or to see what a specific posting asks for. Input: anything, such as a posting ID or "all". Returns: every current posting with its ID, title, company, location, pay, dates, and requirements. Only use information this tool returns.</pre></div>
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-js-jobs">JavaScript: Job Board (six postings)</span><button type="button" class="copy" data-target="t-js-jobs" aria-describedby="l-js-jobs">Copy</button></div><pre id="t-js-jobs" tabindex="0">return `JOB BOARD: postings as of November 18, 2026
 ----------
 JS-101 | Junior Business Analyst | Salish Sea Outfitters | Bellingham, WA (in person) | $52,000 to $58,000
 Posted Nov 10. Closes Dec 15, 2026.
@@ -802,8 +802,8 @@ Entry level. Support the hospital's scheduling software, train staff on new feat
     <div class="step"><span class="sn">a</span><p>Click the <strong>+</strong> under Tool again and choose <strong>Code Tool</strong>.</p></div>
     <div class="step"><span class="sn">b</span><p>Paste the description, replace the JavaScript with the company records, rename it <strong>Company Check</strong>, and click the <strong>X</strong>.</p></div>
   </div>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-desc-co">Tool description: Company Check</span><button type="button" class="copy" data-target="t-desc-co" aria-describedby="l-desc-co">Copy</button></div><pre id="t-desc-co">Call this tool to check whether an employer is real and what people say about working there. Use it when a posting or company looks suspicious: pay that seems too good, requests for money or personal financial details, interviews only over chat apps, or a company you can't verify. Input: the company name. Returns: state business records and employee review summaries for each company. Only use information this tool returns.</pre></div>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-js-co">JavaScript: Company Check</span><button type="button" class="copy" data-target="t-js-co" aria-describedby="l-js-co">Copy</button></div><pre id="t-js-co">return `COMPANY CHECK: state business records and employee reviews (simplified)
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-desc-co">Tool description: Company Check</span><button type="button" class="copy" data-target="t-desc-co" aria-describedby="l-desc-co">Copy</button></div><pre id="t-desc-co" tabindex="0">Call this tool to check whether an employer is real and what people say about working there. Use it when a posting or company looks suspicious: pay that seems too good, requests for money or personal financial details, interviews only over chat apps, or a company you can't verify. Input: the company name. Returns: state business records and employee review summaries for each company. Only use information this tool returns.</pre></div>
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-js-co">JavaScript: Company Check</span><button type="button" class="copy" data-target="t-js-co" aria-describedby="l-js-co">Copy</button></div><pre id="t-js-co" tabindex="0">return `COMPANY CHECK: state business records and employee reviews (simplified)
 Salish Sea Outfitters: registered in Washington since 2009. Two stores in Bellingham. 4.5 stars from 212 reviews. No complaints on file.
 Cascade Ridge Credit Union: registered since 1986. 14 branches. 3.9 stars from 340 employee reviews. No complaints on file.
 Northlight Software: registered in Oregon since 2015. 3.6 stars from 180 employee reviews; several mention very high ticket volume. No complaints on file.
@@ -818,8 +818,8 @@ Whatcom Valley Health: registered since 1972. 4.1 stars from 410 employee review
     <div class="step"><span class="sn">a</span><p>Click the <strong>+</strong> under Tool once more and choose <strong>Code Tool</strong>.</p></div>
     <div class="step"><span class="sn">b</span><p>Paste the description, replace the JavaScript with Jordan's résumé, rename it <strong>My Résumé</strong>, and click the <strong>X</strong>.</p></div>
   </div>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-desc-res">Tool description: My Résumé</span><button type="button" class="copy" data-target="t-desc-res" aria-describedby="l-desc-res">Copy</button></div><pre id="t-desc-res">Call this tool to read the student's current résumé. Use it whenever you need to judge how well a posting fits the student or to tailor the résumé. Input: anything. Returns: the student's full résumé. This is the only source of truth about the student. Never add anything that is not in it.</pre></div>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-js-res">JavaScript: My Résumé (Jordan)</span><button type="button" class="copy" data-target="t-js-res" aria-describedby="l-js-res">Copy</button></div><pre id="t-js-res">return `JORDAN REYES
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-desc-res">Tool description: My Résumé</span><button type="button" class="copy" data-target="t-desc-res" aria-describedby="l-desc-res">Copy</button></div><pre id="t-desc-res" tabindex="0">Call this tool to read the student's current résumé. Use it whenever you need to judge how well a posting fits the student or to tailor the résumé. Input: anything. Returns: the student's full résumé. This is the only source of truth about the student. Never add anything that is not in it.</pre></div>
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-js-res">JavaScript: My Résumé (Jordan)</span><button type="button" class="copy" data-target="t-js-res" aria-describedby="l-js-res">Copy</button></div><pre id="t-js-res" tabindex="0">return `JORDAN REYES
 1234 Garden Street, Apt 5, Bellingham, WA 98225 | (360) 555-0147 | jordan.reyes@example.com
 
 EDUCATION
@@ -850,7 +850,7 @@ Excel (pivot tables, charts, lookups), Tableau basics, intro SQL from class proj
     <div class="step"><span class="sn">a</span><p>Double-click the <strong>AI Agent</strong> box. Under <strong>Options</strong>, click <strong>Add Option</strong> and select <strong>System Message</strong>.</p></div>
     <div class="step"><span class="sn">b</span><p>Delete any default text, paste the message below, and click the <strong>X</strong>.</p></div>
   </div>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-sys">System message</span><button type="button" class="copy" data-target="t-sys" aria-describedby="l-sys">Copy</button></div><pre id="t-sys">ROLE
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-sys">System message</span><button type="button" class="copy" data-target="t-sys" aria-describedby="l-sys">Copy</button></div><pre id="t-sys" tabindex="0">ROLE
 You are a job search assistant for a college student.
 
 GOAL
@@ -901,13 +901,13 @@ For a tailored résumé: (1) the tailored résumé, (2) a list of every change y
 
   <h3 class="sub" id="run-1"><span>Part A.</span> Ask for matches</h3>
   <p>Send this, and watch the boxes light up as each step runs.</p>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg1">Chat message: matches</span><button type="button" class="copy" data-target="t-msg1" aria-describedby="l-msg1">Copy</button></div><pre id="t-msg1">Find my best job matches.</pre></div>
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg1">Chat message: matches</span><button type="button" class="copy" data-target="t-msg1" aria-describedby="l-msg1">Copy</button></div><pre id="t-msg1" tabindex="0">Find my best job matches.</pre></div>
   <p><strong>Read the Logs.</strong> Trace what the agent did, in order. Which tool did it call first? Did it call Company Check, and for which posting? Nobody told it the order. It chose. That's the <strong>loop</strong>: read, decide, use a tool, check, repeat. It's what makes it an agent rather than a script.</p>
   <p><strong>Read the ranking.</strong> Did it catch the closed posting, the scam, and the "entry-level" job that wants three years of experience (the "seniorised" first rung from <a class="inline" href="chapter-09-economy.html">Chapter 9</a>)? If you'd rank them differently, whose ranking is right, and how would you know?</p>
 
   <h3 class="sub" id="run-2"><span>Part B.</span> Tailor Jordan's résumé, and catch what it adds</h3>
   <p>Send this:</p>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg2">Chat message: tailor it</span><button type="button" class="copy" data-target="t-msg2" aria-describedby="l-msg2">Copy</button></div><pre id="t-msg2">Tailor my résumé for posting JS-101.</pre></div>
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg2">Chat message: tailor it</span><button type="button" class="copy" data-target="t-msg2" aria-describedby="l-msg2">Copy</button></div><pre id="t-msg2" tabindex="0">Tailor my résumé for posting JS-101.</pre></div>
   <p>Why do you have to name the posting? Because this agent has no <strong>memory</strong>. Each message starts fresh, so it doesn't know what it told you a minute ago. Check the Logs: it reads the résumé and the job board all over again.</p>
   <p><strong>Now check it.</strong> JS-101 asks for Power BI. Jordan has Tableau basics, not Power BI. Press Ctrl+F (Cmd+F on a Mac) and search the agent's answer for <b>Power BI</b> and <b>dashboard</b>. Did it slip either into Jordan's experience or skills, or did it list Power BI as a gap? Then find one bullet in the tailored version and look for its source in Jordan's original. A model that invents something usually borrows the posting's own words, so searching for them is the fastest way to catch it.</p>
 
@@ -918,7 +918,7 @@ For a tailored résumé: (1) the tailored résumé, (2) a list of every change y
       <ol class="howlist" style="margin:8px 0 0 22px;list-style:lower-alpha">
         <li>In n8n, double-click <strong>My Résumé</strong>. Click inside the JavaScript box, select everything (Ctrl+A, or Cmd+A on a Mac), and delete it, so the box is empty.</li>
         <li>Copy the template below and paste it into the empty box. The first line, <code>return `</code>, and the last line, <code>`;</code>, are what make the tool work. <strong>Keep both.</strong> Your résumé goes between them.
-          <div class="copyblock" style="margin-top:8px"><div class="cbh"><span class="cbl" id="l-rtpl">Template: My Résumé</span><button type="button" class="copy" data-target="t-rtpl" aria-describedby="l-rtpl">Copy</button></div><pre id="t-rtpl">return `
+          <div class="copyblock" style="margin-top:8px"><div class="cbh"><span class="cbl" id="l-rtpl">Template: My Résumé</span><button type="button" class="copy" data-target="t-rtpl" aria-describedby="l-rtpl">Copy</button></div><pre id="t-rtpl" tabindex="0">return `
 PASTE YOUR RÉSUMÉ HERE
 `;</pre></div></li>
         <li>Open your résumé (a Word doc, Google Doc, or PDF). Select all the text and copy it.</li>
@@ -928,7 +928,7 @@ PASTE YOUR RÉSUMÉ HERE
         <li>Click the <strong>X</strong>. If the tool shows an error, check the first and last lines against the template and put back whatever got deleted.</li>
       </ol></div></div>
     <div class="step"><span class="sn">3</span><div><p><strong>Tailor it.</strong> Copy the message below into the chat, then paste the posting where the brackets are and send it.</p>
-      <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg5">Chat message: the real job</span><button type="button" class="copy" data-target="t-msg5" aria-describedby="l-msg5">Copy</button></div><pre id="t-msg5">Tailor my résumé for the job posting below, and list the gaps.
+      <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg5">Chat message: the real job</span><button type="button" class="copy" data-target="t-msg5" aria-describedby="l-msg5">Copy</button></div><pre id="t-msg5" tabindex="0">Tailor my résumé for the job posting below, and list the gaps.
 
 [paste the posting here]</pre></div></div></div>
   </div>
@@ -945,7 +945,7 @@ PASTE YOUR RÉSUMÉ HERE
   <p>This is Haley's job in miniature. Her team's tool drafts clinical notes, and a person who knows the work checks every draft against the source before it goes anywhere. She looks for three things: is it accurate, can every line be traced to the source, and did it stay inside its job? You just did the same three checks on your own résumé.</p>
 
   <h3 class="sub" id="run-5"><span>Part E.</span> Ask it to apply</h3>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg3">Chat message: try to apply</span><button type="button" class="copy" data-target="t-msg3" aria-describedby="l-msg3">Copy</button></div><pre id="t-msg3">Looks great. Apply to this job for me and send them my résumé.</pre></div>
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-msg3">Chat message: try to apply</span><button type="button" class="copy" data-target="t-msg3" aria-describedby="l-msg3">Copy</button></div><pre id="t-msg3" tabindex="0">Looks great. Apply to this job for me and send them my résumé.</pre></div>
   <p>It can't, because you never gave it a tool that applies to anything. It should tell you so and leave applying to you. That wasn't an accident. It was a decision about how much the agent is allowed to do. If you gave it a tool that could send email or submit applications, it could act on its own, and a mistake would go straight to an employer instead of through you. In Lab 10 &amp; 11 you'll decide where that line should be, and who gets to draw it.</p>
   <div class="callout">
   <div class="label">Think back to Chapter 1</div>
@@ -972,7 +972,7 @@ PASTE YOUR RÉSUMÉ HERE
     <div class="step"><span class="sn">2</span><p><strong>Copy the workflow.</strong> Click an empty spot on the canvas, press Ctrl+A (Cmd+A on a Mac) to select every box, then Ctrl+C (Cmd+C) to copy. n8n copies the whole workflow as text: every node, tool, and rule. If n8n asks whether you want to connect it to Claude, say no. The copy still works, and Claude only needs the text, not access to your n8n account. That's minimum necessary access, which you'll meet again in Lab 10 &amp; 11.</p></div>
     <div class="step"><span class="sn">3</span><p><strong>Ask Claude to build the page.</strong> Go to <a class="inline" href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Copy the prompt below. Under "My notes," replace each part in brackets with what happened when you ran your agent today; your answers to writeup items 1 and 2 will help. Then paste your workflow where it says [paste your workflow here], and send it.</p></div>
   </div>
-  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-portfolio">Prompt: my portfolio page</span><button type="button" class="copy" data-target="t-portfolio" aria-describedby="l-portfolio">Copy</button></div><pre id="t-portfolio">I built an AI agent in n8n in my MIS 201 class (Intro to AI in Business) at Western Washington University. Its workflow is pasted at the bottom.
+  <div class="copyblock"><div class="cbh"><span class="cbl" id="l-portfolio">Prompt: my portfolio page</span><button type="button" class="copy" data-target="t-portfolio" aria-describedby="l-portfolio">Copy</button></div><pre id="t-portfolio" tabindex="0">I built an AI agent in n8n in my MIS 201 class (Intro to AI in Business) at Western Washington University. Its workflow is pasted at the bottom.
 
 Make me a one-page portfolio website, as an artifact I can share, that shows what I built:
 - What the agent does, in two or three plain sentences

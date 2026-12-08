@@ -1445,7 +1445,7 @@ table.hm{border-collapse:collapse;font-size:.85rem;min-width:520px;width:100%;fo
       b.innerHTML = '<span class="ft"></span>' + (f.note ? '<small></small>' : '');
       var ka = KIND[norm(f.a)] || 'bio', kb = KIND[norm(f.b)] || 'bio', fa = f.a.charAt(0).toUpperCase() + f.a.slice(1);
       b.querySelector('.ft').innerHTML = '<span class="t-' + ka + '">' + esc(fa) + '</span> ' + esc(f.v) + ' <span class="t-' + kb + '">' + esc(f.b) + '</span>.';
-      b.setAttribute('aria-label', sentence(f) + (f.on ? ' In the graph.' : ' Not in the graph yet.'));
+      b.setAttribute('aria-label', sentence(f) + (f.note ? ' ' + f.note : '') + (f.on ? ' In the graph.' : ' Not in the graph yet.'));
       if(f.note) b.querySelector('small').textContent = f.note;
       b.addEventListener('click', function(){ f.on = !f.on; say((f.on?'Added: ':'Removed: ') + sentence(f)); update(); focusFact(f.id); });
       b.setAttribute('data-id', f.id);
