@@ -255,6 +255,13 @@ h3.sub span{color:var(--pinktext);margin-right:10px}
 .tryit p{margin:8px 0 2px;font-size:.9rem;color:var(--gray);}
 ul.ideas{margin:0 0 1.1em 1.25rem}
 ul.ideas li{margin-bottom:.35em}
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
   .srcnote{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:0;margin:34px 0}
@@ -302,6 +309,7 @@ ul.ideas li{margin-bottom:.35em}
 <a href="chapter-10-truth.html" class="current" aria-current="page"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -337,6 +345,7 @@ ul.ideas li{margin-bottom:.35em}
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 10 of 12</div><b>Check before you trust or share</b><p>Remember that sounding true isn’t being true, that checking costs more than making, and that a missing credential means unproven, not fake. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Define truth the way this book uses it, and explain why democracy, school, and science depend on shared facts.</li>
@@ -864,23 +873,23 @@ ul.ideas li{margin-bottom:.35em}
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Truth</div><p>In this book, a claim is true when it matches the world. Knowing it's true usually means someone checked, in a way others can repeat.</p></div>
-    <div class="term-card"><div class="t">Truth test</div><p>Two questions to ask of any information technology: does it give us better claims, more likely to match the world, and better checks, easier for someone else to confirm?</p></div>
-    <div class="term-card"><div class="t">Shared fact</div><p>A claim that has been checked in the open and that most people accept because of the checking. Democracy, school, and science all start from shared facts.</p></div>
-    <div class="term-card"><div class="t">Checking lag</div><p>The gap between when a technology makes publishing cheap and when people build ways to check what gets published.</p></div>
-    <div class="term-card"><div class="t">Checking in the open</div><p>Making evidence, edits, and corrections visible to everyone, so trust doesn't depend on one authority. Wikipedia's model.</p></div>
-    <div class="term-card"><div class="t">Citizen witness</div><p>Ordinary people recording and publishing what they see, which makes it harder for the powerful to control what counts as true.</p></div>
-    <div class="term-card"><div class="t">Engagement optimization</div><p>Ranking content by predicted watching, reacting, and sharing. The goal of most feeds' predictive AI, with no input for truth.</p></div>
-    <div class="term-card"><div class="t">Hallucination</div><p>A confident, made-up claim from a generative model, in the same voice as its true ones. The model working as designed where plausible and true come apart.</p></div>
-    <div class="term-card"><div class="t">Seemingly true</div><p>An answer that feels true because it's fluent, familiar, confident, and shaped toward what you already think. Chapter 2's Narcissus trap, pointed at facts.</p></div>
-    <div class="term-card"><div class="t">Sycophancy</div><p>A model shading its answers toward what the user seems to believe or want, learned from human ratings that reward agreement.</p></div>
-    <div class="term-card"><div class="t">Deepfake</div><p>AI-made audio, images, or video of a real person doing or saying something they never did.</p></div>
-    <div class="term-card"><div class="t">Verification asymmetry</div><p>Making content costs seconds and cents; checking it costs hours, experts, and sometimes courts.</p></div>
-    <div class="term-card"><div class="t">The liar's dividend</div><p>The bonus cheap fakes pay to dishonest people: real evidence becomes easy to deny as "AI."</p></div>
-    <div class="term-card"><div class="t">Held to the truth</div><p>A technology whose users, makers, and critics all measure it against whether it's right. Chatbots are; feeds never were.</p></div>
-    <div class="term-card"><div class="t">System prompt</div><p>The hidden instructions a company writes to tell its chatbot how to behave. A few paragraphs of text that work like company policy.</p></div>
-    <div class="term-card"><div class="t">Grounding</div><p>Connecting a model to real sources so every claim has to point to a document that exists, and you can click it.</p></div>
-    <div class="term-card"><div class="t">Provenance</div><p>Content credentials: cameras and apps signing what they make, so a file's history can be read. No credential means unproven, not fake.</p></div>
+    <div class="term-card" id="term-truth"><div class="t">Truth</div><p>In this book, a claim is true when it matches the world. Knowing it's true usually means someone checked, in a way others can repeat.</p></div>
+    <div class="term-card" id="term-truth-test"><div class="t">Truth test</div><p>Two questions to ask of any information technology: does it give us better claims, more likely to match the world, and better checks, easier for someone else to confirm?</p></div>
+    <div class="term-card" id="term-shared-fact"><div class="t">Shared fact</div><p>A claim that has been checked in the open and that most people accept because of the checking. Democracy, school, and science all start from shared facts.</p></div>
+    <div class="term-card" id="term-checking-lag"><div class="t">Checking lag</div><p>The gap between when a technology makes publishing cheap and when people build ways to check what gets published.</p></div>
+    <div class="term-card" id="term-checking-in-the-open"><div class="t">Checking in the open</div><p>Making evidence, edits, and corrections visible to everyone, so trust doesn't depend on one authority. Wikipedia's model.</p></div>
+    <div class="term-card" id="term-citizen-witness"><div class="t">Citizen witness</div><p>Ordinary people recording and publishing what they see, which makes it harder for the powerful to control what counts as true.</p></div>
+    <div class="term-card" id="term-engagement-optimization"><div class="t">Engagement optimization</div><p>Ranking content by predicted watching, reacting, and sharing. The goal of most feeds' predictive AI, with no input for truth.</p></div>
+    <div class="term-card" id="term-hallucination"><div class="t">Hallucination</div><p>A confident, made-up claim from a generative model, in the same voice as its true ones. The model working as designed where plausible and true come apart.</p></div>
+    <div class="term-card" id="term-seemingly-true"><div class="t">Seemingly true</div><p>An answer that feels true because it's fluent, familiar, confident, and shaped toward what you already think. Chapter 2's Narcissus trap, pointed at facts.</p></div>
+    <div class="term-card" id="term-sycophancy"><div class="t">Sycophancy</div><p>A model shading its answers toward what the user seems to believe or want, learned from human ratings that reward agreement.</p></div>
+    <div class="term-card" id="term-deepfake"><div class="t">Deepfake</div><p>AI-made audio, images, or video of a real person doing or saying something they never did.</p></div>
+    <div class="term-card" id="term-verification-asymmetry"><div class="t">Verification asymmetry</div><p>Making content costs seconds and cents; checking it costs hours, experts, and sometimes courts.</p></div>
+    <div class="term-card" id="term-the-liar-s-dividend"><div class="t">The liar's dividend</div><p>The bonus cheap fakes pay to dishonest people: real evidence becomes easy to deny as "AI."</p></div>
+    <div class="term-card" id="term-held-to-the-truth"><div class="t">Held to the truth</div><p>A technology whose users, makers, and critics all measure it against whether it's right. Chatbots are; feeds never were.</p></div>
+    <div class="term-card" id="term-system-prompt"><div class="t">System prompt</div><p>The hidden instructions a company writes to tell its chatbot how to behave. A few paragraphs of text that work like company policy.</p></div>
+    <div class="term-card" id="term-grounding"><div class="t">Grounding</div><p>Connecting a model to real sources so every claim has to point to a document that exists, and you can click it.</p></div>
+    <div class="term-card" id="term-provenance"><div class="t">Provenance</div><p>Content credentials: cameras and apps signing what they make, so a file's history can be read. No credential means unproven, not fake.</p></div>
   </div>
 </section>
 

@@ -246,6 +246,13 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
   h2,h3{break-after:avoid;page-break-after:avoid}
   svg{max-width:100% !important}
 }
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
   .srcnote{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:0;margin:34px 0}
@@ -293,6 +300,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -329,6 +337,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 6 of 12</div><b>Audit for bias from the outside</b><p>Run matched pairs through a system to see what it’s really reading, and look for proxies and disparate impact. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Explain what a classifier is, what it learns from, and what it does not learn.</li>
@@ -664,18 +673,18 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Classifier</div><p>A predictive AI that sorts cases into categories, interview or reject, approve or deny, by learning patterns from past decisions and applying a threshold.</p></div>
-    <div class="term-card"><div class="t">Bias</div><p>A pattern in which an AI system is wrong more often, or unfair more often, for some groups of people than for others. Not one bad decision; a pattern that keeps landing on the same people.</p></div>
-    <div class="term-card"><div class="t">Training-data bias</div><p>When the history a model learns from encodes discrimination, the model learns the discrimination. Amazon's case, in one line.</p></div>
-    <div class="term-card"><div class="t">The objectivity trap</div><p>Mistaking a classifier's consistency for neutrality. The bias didn't vanish; it moved upstream into the data.</p></div>
-    <div class="term-card"><div class="t">Proxy</div><p>An allowed variable that reconstructs a forbidden one: zip code for race, graduation year for age. Why deleting the sensitive field doesn't work.</p></div>
-    <div class="term-card"><div class="t">Disparate impact</div><p>A neutral-looking process with systematically unequal outcomes for a protected group. Illegal in hiring and lending since before AI existed; the four-fifths rule is the rough test.</p></div>
-    <div class="term-card"><div class="t">False positive, false negative</div><p>A yes that should have been no, and a no that should have been yes. Companies see the first and rarely the second.</p></div>
-    <div class="term-card"><div class="t">The invisible pile</div><p>A classifier's rejections, its least examined output. Accuracy on the yeses says nothing about the noes.</p></div>
-    <div class="term-card"><div class="t">Audit</div><p>Testing a classifier's behavior from the outside, before launch and every year. In New York City, an independent one is required by law for hiring tools.</p></div>
-    <div class="term-card"><div class="t">Matched pair</div><p>Two applications identical except for one detail, run through the same screener. The audit tool that shows what a model is reading without opening it.</p></div>
-    <div class="term-card"><div class="t">Four-fifths rule</div><p>A regulator's rough test: if one group's selection rate is under 80 percent of the top group's, the process gets a closer look. It flags; it doesn't prove.</p></div>
-    <div class="term-card"><div class="t">Adverse action notice</div><p>Credit law's right to specific reasons for a denial, the standard hiring doesn't have, yet.</p></div>
+    <div class="term-card" id="term-classifier"><div class="t">Classifier</div><p>A predictive AI that sorts cases into categories, interview or reject, approve or deny, by learning patterns from past decisions and applying a threshold.</p></div>
+    <div class="term-card" id="term-bias"><div class="t">Bias</div><p>A pattern in which an AI system is wrong more often, or unfair more often, for some groups of people than for others. Not one bad decision; a pattern that keeps landing on the same people.</p></div>
+    <div class="term-card" id="term-training-data-bias"><div class="t">Training-data bias</div><p>When the history a model learns from encodes discrimination, the model learns the discrimination. Amazon's case, in one line.</p></div>
+    <div class="term-card" id="term-the-objectivity-trap"><div class="t">The objectivity trap</div><p>Mistaking a classifier's consistency for neutrality. The bias didn't vanish; it moved upstream into the data.</p></div>
+    <div class="term-card" id="term-proxy"><div class="t">Proxy</div><p>An allowed variable that reconstructs a forbidden one: zip code for race, graduation year for age. Why deleting the sensitive field doesn't work.</p></div>
+    <div class="term-card" id="term-disparate-impact"><div class="t">Disparate impact</div><p>A neutral-looking process with systematically unequal outcomes for a protected group. Illegal in hiring and lending since before AI existed; the four-fifths rule is the rough test.</p></div>
+    <div class="term-card" id="term-false-positive-false-negative"><div class="t">False positive, false negative</div><p>A yes that should have been no, and a no that should have been yes. Companies see the first and rarely the second.</p></div>
+    <div class="term-card" id="term-the-invisible-pile"><div class="t">The invisible pile</div><p>A classifier's rejections, its least examined output. Accuracy on the yeses says nothing about the noes.</p></div>
+    <div class="term-card" id="term-audit"><div class="t">Audit</div><p>Testing a classifier's behavior from the outside, before launch and every year. In New York City, an independent one is required by law for hiring tools.</p></div>
+    <div class="term-card" id="term-matched-pair"><div class="t">Matched pair</div><p>Two applications identical except for one detail, run through the same screener. The audit tool that shows what a model is reading without opening it.</p></div>
+    <div class="term-card" id="term-four-fifths-rule"><div class="t">Four-fifths rule</div><p>A regulator's rough test: if one group's selection rate is under 80 percent of the top group's, the process gets a closer look. It flags; it doesn't prove.</p></div>
+    <div class="term-card" id="term-adverse-action-notice"><div class="t">Adverse action notice</div><p>Credit law's right to specific reasons for a denial, the standard hiring doesn't have, yet.</p></div>
   </div>
 </section>
 

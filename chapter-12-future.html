@@ -171,6 +171,13 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
   h2,h3{break-after:avoid;page-break-after:avoid}
   svg{max-width:100% !important}
 }
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -297,6 +304,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 12 of 12</div><b>Ask “compared to what?”</b><p>Judge an AI system against what it replaced, and ask whether it’s a mirror showing a flaw that was already there or a magnifier scaling one. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Explain what it means to call AI a mirror and a magnifier, using a case from this course.</li>
@@ -452,12 +460,12 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Mirror</div><p>What AI does when it exposes a flaw that was already in how things worked, often in a form we can count for the first time.</p></div>
-    <div class="term-card"><div class="t">Magnifier</div><p>What AI does when it scales whatever its builders put into it, good or bad, to everyone at once, sometimes adding flaws of its own.</p></div>
-    <div class="term-card"><div class="t">Compared to what?</div><p>The first question to ask about any AI system: judge it against what it replaced. Never the last question.</p></div>
-    <div class="term-card"><div class="t">Scenario</div><p>A possible future built from a chain of events you can check, written in the plural, paired with the signal that would show it arriving.</p></div>
-    <div class="term-card"><div class="t">Instrument</div><p>A dated, scheduled measurement (a dashboard, an index, a map) that lets a claim about the future become true or false in public.</p></div>
-    <div class="term-card"><div class="t">Alignment</div><p>Making a system's goals and behavior match what its builders intend. Unsolved for systems more capable than the people checking them.</p></div>
+    <div class="term-card" id="term-mirror"><div class="t">Mirror</div><p>What AI does when it exposes a flaw that was already in how things worked, often in a form we can count for the first time.</p></div>
+    <div class="term-card" id="term-magnifier"><div class="t">Magnifier</div><p>What AI does when it scales whatever its builders put into it, good or bad, to everyone at once, sometimes adding flaws of its own.</p></div>
+    <div class="term-card" id="term-compared-to-what"><div class="t">Compared to what?</div><p>The first question to ask about any AI system: judge it against what it replaced. Never the last question.</p></div>
+    <div class="term-card" id="term-scenario"><div class="t">Scenario</div><p>A possible future built from a chain of events you can check, written in the plural, paired with the signal that would show it arriving.</p></div>
+    <div class="term-card" id="term-instrument"><div class="t">Instrument</div><p>A dated, scheduled measurement (a dashboard, an index, a map) that lets a claim about the future become true or false in public.</p></div>
+    <div class="term-card" id="term-alignment"><div class="t">Alignment</div><p>Making a system's goals and behavior match what its builders intend. Unsolved for systems more capable than the people checking them.</p></div>
   </div>
 </section>
 

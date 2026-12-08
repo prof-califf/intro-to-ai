@@ -241,6 +241,14 @@ select{padding:9px 12px;border:1px solid var(--rule);background:#fff;font-family
 .masthead .cta a.ghost{border:1.5px solid #3A414B;color:#E8EAED;background:none}
 .masthead .cta a.ghost:hover{border-color:var(--yellow);color:var(--yellow)}
 .feats{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.toolkit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0 10px;}
+.tk{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--pink);padding:16px 18px;}
+.tk .tn{font-family:'Fraunces',serif;color:var(--pinktext);font-weight:600;font-size:.85rem;letter-spacing:.04em;}
+.tk b{display:block;font-family:'Fraunces',serif;font-size:1.06rem;margin:2px 0 6px;}
+.tk p{margin:0 0 8px;font-size:.9rem;color:#3E454E;}
+.tk .where{font-size:.82rem;color:var(--gray);}
+.tk .where a{color:var(--pinktext);}
+section[id]{scroll-margin-top:68px;}
 </style>
 <style>
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;}
@@ -304,6 +312,7 @@ select{padding:9px 12px;border:1px solid var(--rule);background:#fff;font-family
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -356,8 +365,27 @@ select{padding:9px 12px;border:1px solid var(--rule);background:#fff;font-family
   </div>
 </section>
 
+<section id="toolkit">
+  <div class="shead"><span class="num">2</span><h2>The AI literacy toolkit</h2></div>
+  <p>AI literacy here isn’t a list of definitions. It’s twelve things you can do to a real AI system, one per chapter, each learned on a real case and practiced in a lab where you build or break the thing yourself. Every skill feeds the five critical AI questions below, and every term behind them is in the <a class="inline" href="glossary.html">AI literacy glossary</a>.</p>
+  <div class="toolkit">
+    <div class="tk"><div class="tn">Skill 1</div><b>Take any AI system apart</b><p>Name what kind of AI it is (predictive, generative, or agentic), set its autonomy and control dials, and find its five parts: data, model, output, feedback loop, humans.</p><div class="where">See it: <a href="chapter-01-what-is-ai.html">Chapter 1</a>, the OpenAI agents that broke out &middot; Do it: Lab 0 and Lab 1</div></div>
+    <div class="tk"><div class="tn">Skill 2</div><b>Separate seems from is</b><p>Notice when warmth or fluency is doing the persuading, and ask what the system actually is underneath.</p><div class="where">See it: <a href="chapter-02-human.html">Chapter 2</a>, Therabot &middot; Do it: Lab 2 &amp; 3</div></div>
+    <div class="tk"><div class="tn">Skill 3</div><b>Spot the feedback loop</b><p>See how a system’s output shapes your next input, and ask what it’s optimizing for and who that favors.</p><div class="where">See it: <a href="chapter-03-systems.html">Chapter 3</a>, Spotify Wrapped &middot; Do it: Lab 2 &amp; 3</div></div>
+    <div class="tk"><div class="tn">Skill 4</div><b>Ask who checked, and on whose data</b><p>Treat a company’s accuracy number as a claim until someone outside has tested it on their own data, and ask what shape the data trove has.</p><div class="where">See it: <a href="chapter-04-medicine.html">Chapter 4</a>, Every Cure &middot; Do it: Lab 4</div></div>
+    <div class="tk"><div class="tn">Skill 5</div><b>Find the cost you don’t see</b><p>Follow an AI system down to its infrastructure, and ask who pays for the power, the water, and the hardware.</p><div class="where">See it: <a href="chapter-05-environment.html">Chapter 5</a>, AI’s hunt for power &middot; Do it: Lab 5</div></div>
+    <div class="tk"><div class="tn">Skill 6</div><b>Audit for bias from the outside</b><p>Run matched pairs through a system to see what it’s really reading, and look for proxies and disparate impact.</p><div class="where">See it: <a href="chapter-06-hiring-lending.html">Chapter 6</a>, Amazon’s recruiting engine &middot; Do it: Lab 6</div></div>
+    <div class="tk"><div class="tn">Skill 7</div><b>Find where the human stands</b><p>Say whether a person is in, on, or out of the loop, and what happens at the handoff when the hardest moment arrives.</p><div class="where">See it: <a href="chapter-07-transportation.html">Chapter 7</a>, Waymo &middot; Do it: Lab 7</div></div>
+    <div class="tk"><div class="tn">Skill 8</div><b>Test whether human control is real</b><p>Check for the three conditions (understanding, time, and authority), and watch for automation bias and oversight that is only for show.</p><div class="where">See it: <a href="chapter-08-ethics-war.html">Chapter 8</a>, Ukraine’s drones &middot; Do it: Lab 8</div></div>
+    <div class="tk"><div class="tn">Skill 9</div><b>Tell automating from complementing</b><p>Sort the tasks AI does for a person from the tasks where it makes the person better, and don’t read a pattern in the data as proof of its cause.</p><div class="where">See it: <a href="chapter-09-economy.html">Chapter 9</a>, the canaries in the coal mine &middot; Do it: Lab 9</div></div>
+    <div class="tk"><div class="tn">Skill 10</div><b>Check before you trust or share</b><p>Remember that sounding true isn’t being true, that checking costs more than making, and that a missing credential means unproven, not fake.</p><div class="where">See it: <a href="chapter-10-truth.html">Chapter 10</a>, Grok &middot; Do it: Lab 10 &amp; 11</div></div>
+    <div class="tk"><div class="tn">Skill 11</div><b>Write the rules for a system</b><p>Decide what an AI system may do, what data it can touch, who approves its work, who reads the audit trail, and who answers when it fails.</p><div class="where">See it: <a href="chapter-11-rules.html">Chapter 11</a>, the cameras in the Home Depot parking lot &middot; Do it: Lab 10 &amp; 11</div></div>
+    <div class="tk"><div class="tn">Skill 12</div><b>Ask “compared to what?”</b><p>Judge an AI system against what it replaced, and ask whether it’s a mirror showing a flaw that was already there or a magnifier scaling one.</p><div class="where">See it: <a href="chapter-12-future.html">Chapter 12</a>, the whole course</div></div>
+  </div>
+</section>
+
 <section>
-  <div class="shead"><span class="num">2</span><h2>The five critical AI questions</h2></div>
+  <div class="shead"><span class="num">3</span><h2>The five critical AI questions</h2></div>
   <p>This book takes a critical approach to AI, and "critical" doesn't mean negative. It means looking closely instead of taking anyone's word for it: not the company's, not the critics', not this book's. Critical AI literacy is the skill of knowing what an AI system is, what it's for, how it fails, who benefits from your believing what you're told about it, and when to use it and when not to. That's the throughline of every chapter and every case, and it comes down to five questions.</p>
   <p>The first three describe the system: name it, find out why it was built and for whom, and follow what happens when it breaks. The fourth is the critical one: every claim about a system, from a CEO, a headline, or a friend, comes from someone with something to gain, so ask who's saying it and what would settle it. The fifth is your call, and it isn't a decision until you've said what it costs. Chapter 1 runs all five on its own case. Every chapter after that runs them on a new one, until you can run them on your own.</p>
   <div class="fourline">
@@ -370,7 +398,7 @@ select{padding:9px 12px;border:1px solid var(--rule);background:#fff;font-family
 </section>
 
 <section>
-  <div class="shead"><span class="num">3</span><h2>How each week works</h2></div>
+  <div class="shead"><span class="num">4</span><h2>How each week works</h2></div>
   <div class="hows">
     <div class="how"><span class="hn">1</span><b>Read the chapter</b><p>Over the weekend. One real case, the concepts it needs, and the five questions run on it. Monday is the case, then discussion.</p></div>
     <div class="how"><span class="hn">2</span><b>Do the lab</b><p>Wednesday, in class, in pairs, at the computers in our lab classroom. A short recap of Monday, then the lab, then a debate: each lab ends with a real argument about the system you just ran, two sides, and the cost of each.</p></div>
@@ -380,7 +408,7 @@ select{padding:9px 12px;border:1px solid var(--rule);background:#fff;font-family
 </section>
 
 <section>
-  <div class="shead"><span class="num">4</span><h2>The ten weeks</h2></div>
+  <div class="shead"><span class="num">5</span><h2>The ten weeks</h2></div>
   <p>One chapter a week, starting in Week 2. Week 1 is Day 1 and Lab 0, with no chapter. Week 3 takes two chapters with one lab for both, and Week 10 takes the last three with no lab. Chapter 8 lands on Veterans Day week on purpose. Full dates are on <a href="schedule.html">the schedule</a>.</p>
   <div class="weeks">
     <div class="wkrow">

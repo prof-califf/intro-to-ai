@@ -239,6 +239,13 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
   h2,h3{break-after:avoid;page-break-after:avoid}
   svg{max-width:100% !important}
 }
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
   .srcnote{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:0;margin:34px 0}
@@ -335,6 +342,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -371,6 +379,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 7 of 12</div><b>Find where the human stands</b><p>Say whether a person is in, on, or out of the loop, and what happens at the handoff when the hardest moment arrives. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Walk through the loop any embodied AI runs (sense, perceive, predict, plan, act) and say which steps are predictive AI and which step gives the system a body.</li>
@@ -1056,19 +1065,19 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Embodied AI</div><p>AI that senses the physical world and acts in it through sensors and motors. Also called physical AI. A mistake has mass and momentum.</p></div>
-    <div class="term-card"><div class="t">Neural network</div><p>Layers of simple nodes connected by weights. Each node weighs its inputs, adds them up, and passes one number on.</p></div>
-    <div class="term-card"><div class="t">Deep learning</div><p>Learning with a neural network that has many hidden layers. Nobody writes the rules, which is why the system can't explain itself.</p></div>
-    <div class="term-card"><div class="t">Convolutional neural network (CNN)</div><p>A network for images that slides small pattern spotters across a picture, building edges into shapes and shapes into objects.</p></div>
-    <div class="term-card"><div class="t">Reinforcement learning</div><p>Learning from scored outcomes instead of labeled answers: try, get a score, adjust. How AlphaGo learned Go and how planners learn to drive.</p></div>
-    <div class="term-card"><div class="t">World model</div><p>AI that has learned how the physical world behaves well enough to generate new situations and predict what happens next. It predicts consequences, not words.</p></div>
-    <div class="term-card"><div class="t">Flywheel</div><p>A loop where real use produces data, data improves the system, and the better system gets used more. Each lap makes the next one cheaper.</p></div>
-    <div class="term-card"><div class="t">The long tail</div><p>The rare situations that hold almost none of the miles and almost all of the failures. Where every recall comes from.</p></div>
-    <div class="term-card"><div class="t">In / on / out of the loop</div><p>The three places a person can stand: gatekeeper, supervisor, absent. The middle seat is harder than it sounds.</p></div>
-    <div class="term-card"><div class="t">The handoff problem</div><p>Machine-to-human handoffs fail exactly when they matter most, because the person has had nothing to do until the hardest moment.</p></div>
-    <div class="term-card"><div class="t">Responsible AI</div><p>Building and running AI so the benefits are real, the risks are known and limited, and someone answers when it fails.</p></div>
-    <div class="term-card"><div class="t">Operational design domain</div><p>The roads, speeds, weather, and hours a system is approved to handle, with set behavior at the edge. The future arrives with a coverage map.</p></div>
-    <div class="term-card"><div class="t">Value capture</div><p>Who keeps a technology's gains and who absorbs its costs. Spread-out benefits and concentrated costs decide permit votes.</p></div>
+    <div class="term-card" id="term-embodied-ai"><div class="t">Embodied AI</div><p>AI that senses the physical world and acts in it through sensors and motors. Also called physical AI. A mistake has mass and momentum.</p></div>
+    <div class="term-card" id="term-neural-network"><div class="t">Neural network</div><p>Layers of simple nodes connected by weights. Each node weighs its inputs, adds them up, and passes one number on.</p></div>
+    <div class="term-card" id="term-deep-learning"><div class="t">Deep learning</div><p>Learning with a neural network that has many hidden layers. Nobody writes the rules, which is why the system can't explain itself.</p></div>
+    <div class="term-card" id="term-convolutional-neural-network-cnn"><div class="t">Convolutional neural network (CNN)</div><p>A network for images that slides small pattern spotters across a picture, building edges into shapes and shapes into objects.</p></div>
+    <div class="term-card" id="term-reinforcement-learning"><div class="t">Reinforcement learning</div><p>Learning from scored outcomes instead of labeled answers: try, get a score, adjust. How AlphaGo learned Go and how planners learn to drive.</p></div>
+    <div class="term-card" id="term-world-model"><div class="t">World model</div><p>AI that has learned how the physical world behaves well enough to generate new situations and predict what happens next. It predicts consequences, not words.</p></div>
+    <div class="term-card" id="term-flywheel"><div class="t">Flywheel</div><p>A loop where real use produces data, data improves the system, and the better system gets used more. Each lap makes the next one cheaper.</p></div>
+    <div class="term-card" id="term-the-long-tail"><div class="t">The long tail</div><p>The rare situations that hold almost none of the miles and almost all of the failures. Where every recall comes from.</p></div>
+    <div class="term-card" id="term-in-on-out-of-the-loop"><div class="t">In / on / out of the loop</div><p>The three places a person can stand: gatekeeper, supervisor, absent. The middle seat is harder than it sounds.</p></div>
+    <div class="term-card" id="term-the-handoff-problem"><div class="t">The handoff problem</div><p>Machine-to-human handoffs fail exactly when they matter most, because the person has had nothing to do until the hardest moment.</p></div>
+    <div class="term-card" id="term-responsible-ai"><div class="t">Responsible AI</div><p>Building and running AI so the benefits are real, the risks are known and limited, and someone answers when it fails.</p></div>
+    <div class="term-card" id="term-operational-design-domain"><div class="t">Operational design domain</div><p>The roads, speeds, weather, and hours a system is approved to handle, with set behavior at the edge. The future arrives with a coverage map.</p></div>
+    <div class="term-card" id="term-value-capture"><div class="t">Value capture</div><p>Who keeps a technology's gains and who absorbs its costs. Spread-out benefits and concentrated costs decide permit votes.</p></div>
   </div>
 </section>
 

@@ -236,6 +236,13 @@ figure.diagram figcaption b.fig{color:var(--pinktext)}
   h2,h3{break-after:avoid;page-break-after:avoid}
   svg{max-width:100% !important}
 }
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
   .srcnote{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:0;margin:34px 0}
@@ -332,6 +339,7 @@ figure.diagram figcaption b.fig{color:var(--pinktext)}
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -367,6 +375,7 @@ figure.diagram figcaption b.fig{color:var(--pinktext)}
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 3 of 12</div><b>Spot the feedback loop</b><p>See how a system’s output shapes your next input, and ask what it’s optimizing for and who that favors. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Explain the two main ways a recommendation system guesses what you'll like, and why new users and new songs are hard for it.</li>
@@ -766,20 +775,20 @@ figure.diagram figcaption b.fig{color:var(--pinktext)}
 <section id="s6">
   <div class="shead"><span class="num">6</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Recommendation system</div><p>Predictive AI that ranks what to show you next from everything it could show you. The most common AI in daily life.</p></div>
-    <div class="term-card"><div class="t">Collaborative filtering</div><p>Recommending from behavior: people whose history overlaps yours also played this.</p></div>
-    <div class="term-card"><div class="t">Content-based filtering</div><p>Recommending from features of the item itself: this sounds like what you played.</p></div>
-    <div class="term-card"><div class="t">Cold start problem</div><p>New users and new items have no data, so the system can't see them. It favors whoever already has an audience.</p></div>
-    <div class="term-card"><div class="t">Signal</div><p>A piece of behavior the system treats as evidence of what you like: a play, a skip, a save, a replay.</p></div>
-    <div class="term-card"><div class="t">Supervised learning</div><p>Machine learning from examples with the answer attached. On Spotify, every play or skip is a label, and you supply it for free.</p></div>
-    <div class="term-card"><div class="t">Unsupervised learning</div><p>Machine learning with no answers given; it finds groups on its own, like the "neighbors" in collaborative filtering.</p></div>
-    <div class="term-card"><div class="t">Taste profile</div><p>The system's mathematical summary of you, built from plays, skips, and saves. You never see it.</p></div>
-    <div class="term-card"><div class="t">Personalization</div><p>The same app showing each person, and each version of that person, a different screen, based on their taste profile.</p></div>
-    <div class="term-card"><div class="t">Feedback loop</div><p>A system's output changes the behavior that becomes its next input. It learns your taste and shapes it, and it favors whoever already has data.</p></div>
-    <div class="term-card"><div class="t">Engagement optimization</div><p>Training a system to maximize a stand-in for attention. It can't tell love from habit.</p></div>
-    <div class="term-card"><div class="t">Discovery Mode</div><p>Spotify's program letting artists trade lower royalties for a boost in algorithmic recommendations. A paid signal inside a "personal" system.</p></div>
-    <div class="term-card"><div class="t">Narrator, not decider</div><p>The pattern most organizations follow first: the model writes, with facts supplied from outside it, and people keep the decisions.</p></div>
-    <div class="term-card"><div class="t">Predictive layer, generative layer</div><p>The predictive layer decides what; the generative layer, a language model, decides how to say it. They fail differently and get fixed in different rooms.</p></div>
+    <div class="term-card" id="term-recommendation-system"><div class="t">Recommendation system</div><p>Predictive AI that ranks what to show you next from everything it could show you. The most common AI in daily life.</p></div>
+    <div class="term-card" id="term-collaborative-filtering"><div class="t">Collaborative filtering</div><p>Recommending from behavior: people whose history overlaps yours also played this.</p></div>
+    <div class="term-card" id="term-content-based-filtering"><div class="t">Content-based filtering</div><p>Recommending from features of the item itself: this sounds like what you played.</p></div>
+    <div class="term-card" id="term-cold-start-problem"><div class="t">Cold start problem</div><p>New users and new items have no data, so the system can't see them. It favors whoever already has an audience.</p></div>
+    <div class="term-card" id="term-signal"><div class="t">Signal</div><p>A piece of behavior the system treats as evidence of what you like: a play, a skip, a save, a replay.</p></div>
+    <div class="term-card" id="term-supervised-learning"><div class="t">Supervised learning</div><p>Machine learning from examples with the answer attached. On Spotify, every play or skip is a label, and you supply it for free.</p></div>
+    <div class="term-card" id="term-unsupervised-learning"><div class="t">Unsupervised learning</div><p>Machine learning with no answers given; it finds groups on its own, like the "neighbors" in collaborative filtering.</p></div>
+    <div class="term-card" id="term-taste-profile"><div class="t">Taste profile</div><p>The system's mathematical summary of you, built from plays, skips, and saves. You never see it.</p></div>
+    <div class="term-card" id="term-personalization"><div class="t">Personalization</div><p>The same app showing each person, and each version of that person, a different screen, based on their taste profile.</p></div>
+    <div class="term-card" id="term-feedback-loop"><div class="t">Feedback loop</div><p>A system's output changes the behavior that becomes its next input. It learns your taste and shapes it, and it favors whoever already has data.</p></div>
+    <div class="term-card" id="term-engagement-optimization"><div class="t">Engagement optimization</div><p>Training a system to maximize a stand-in for attention. It can't tell love from habit.</p></div>
+    <div class="term-card" id="term-discovery-mode"><div class="t">Discovery Mode</div><p>Spotify's program letting artists trade lower royalties for a boost in algorithmic recommendations. A paid signal inside a "personal" system.</p></div>
+    <div class="term-card" id="term-narrator-not-decider"><div class="t">Narrator, not decider</div><p>The pattern most organizations follow first: the model writes, with facts supplied from outside it, and people keep the decisions.</p></div>
+    <div class="term-card" id="term-predictive-layer-generative-layer"><div class="t">Predictive layer, generative layer</div><p>The predictive layer decides what; the generative layer, a language model, decides how to say it. They fail differently and get fixed in different rooms.</p></div>
   </div>
 </section>
 

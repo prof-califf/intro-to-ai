@@ -328,6 +328,13 @@ table.glance.cmp td:first-child{white-space:normal;min-width:150px}
 table.glance td .ex{display:block;font-weight:400;font-size:.8rem;color:var(--gray);margin-top:3px}
 .dcsim .ai-kind{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:600;opacity:1;color:var(--gray)}
 .dcsim .chip.on .ai-kind{color:var(--yellow)}
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -384,6 +391,7 @@ table.glance td .ex{display:block;font-weight:400;font-size:.8rem;color:var(--gr
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -420,6 +428,7 @@ table.glance td .ex{display:block;font-weight:400;font-size:.8rem;color:var(--gr
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 5 of 12</div><b>Find the cost you don’t see</b><p>Follow an AI system down to its infrastructure, and ask who pays for the power, the water, and the hardware. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol>
     <li>Explain what infrastructure is and why it's part of every AI system: it holds the data and runs the model.</li>
@@ -948,18 +957,18 @@ table.glance td .ex{display:block;font-weight:400;font-size:.8rem;color:var(--gr
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Infrastructure</div><p>The physical side of an AI system: the buildings, chips, power, and cooling that hold the data and run the model. Part of every AI system, visible in none of them.</p></div>
-    <div class="term-card"><div class="t">Data center</div><p>A building full of computers that other people use over the internet. Streaming, social media, cloud storage, and AI all run in them.</p></div>
-    <div class="term-card"><div class="t">The cloud</div><p>A marketing term for renting computing power in someone else's data center. There is no cloud; there are buildings.</p></div>
-    <div class="term-card"><div class="t">Evaporative cooling</div><p>Cooling a data center by letting water evaporate, the way sweat cools you. It saves electricity, but the evaporated water is gone.</p></div>
-    <div class="term-card"><div class="t">Closed water loop</div><p>Cooling that circulates the same water past the chips and back through a chiller, like a car radiator. Saves water, uses more electricity.</p></div>
-    <div class="term-card"><div class="t">Training</div><p>The one-time cost of building a model, like building a factory. Big, but paid once.</p></div>
-    <div class="term-card"><div class="t">Inference</div><p>The cost of running the model every time anyone uses it, like running the factory. Tiny each time, most of the total. Feeds and chatbots both run inference.</p></div>
-    <div class="term-card"><div class="t">Externality</div><p>A cost or benefit that lands on someone who wasn't part of the deal, like a neighbor's higher electric bill.</p></div>
-    <div class="term-card"><div class="t">Disclosure gap</div><p>The missing public data on how much energy and water each app uses. The companies have it; the public mostly doesn't.</p></div>
-    <div class="term-card"><div class="t">Renewable energy</div><p>Power from sources nature keeps refilling: solar, wind, hydropower, and geothermal. Nuclear is not renewable, since uranium is mined, but it is low-carbon. "Clean energy" usually means both.</p></div>
-    <div class="term-card"><div class="t">Small modular reactor (SMR)</div><p>A nuclear reactor much smaller than a traditional plant, designed to be built partly in factories so many can be made more cheaply. Tech companies are funding them for data centers; none is running in the US yet.</p></div>
-    <div class="term-card"><div class="t">The buildout</div><p>The 2024 to 2030 spending spree on data centers and the power to run them, from nuclear restarts to gas turbines. The main case.</p></div>
+    <div class="term-card" id="term-infrastructure"><div class="t">Infrastructure</div><p>The physical side of an AI system: the buildings, chips, power, and cooling that hold the data and run the model. Part of every AI system, visible in none of them.</p></div>
+    <div class="term-card" id="term-data-center"><div class="t">Data center</div><p>A building full of computers that other people use over the internet. Streaming, social media, cloud storage, and AI all run in them.</p></div>
+    <div class="term-card" id="term-the-cloud"><div class="t">The cloud</div><p>A marketing term for renting computing power in someone else's data center. There is no cloud; there are buildings.</p></div>
+    <div class="term-card" id="term-evaporative-cooling"><div class="t">Evaporative cooling</div><p>Cooling a data center by letting water evaporate, the way sweat cools you. It saves electricity, but the evaporated water is gone.</p></div>
+    <div class="term-card" id="term-closed-water-loop"><div class="t">Closed water loop</div><p>Cooling that circulates the same water past the chips and back through a chiller, like a car radiator. Saves water, uses more electricity.</p></div>
+    <div class="term-card" id="term-training"><div class="t">Training</div><p>The one-time cost of building a model, like building a factory. Big, but paid once.</p></div>
+    <div class="term-card" id="term-inference"><div class="t">Inference</div><p>The cost of running the model every time anyone uses it, like running the factory. Tiny each time, most of the total. Feeds and chatbots both run inference.</p></div>
+    <div class="term-card" id="term-externality"><div class="t">Externality</div><p>A cost or benefit that lands on someone who wasn't part of the deal, like a neighbor's higher electric bill.</p></div>
+    <div class="term-card" id="term-disclosure-gap"><div class="t">Disclosure gap</div><p>The missing public data on how much energy and water each app uses. The companies have it; the public mostly doesn't.</p></div>
+    <div class="term-card" id="term-renewable-energy"><div class="t">Renewable energy</div><p>Power from sources nature keeps refilling: solar, wind, hydropower, and geothermal. Nuclear is not renewable, since uranium is mined, but it is low-carbon. "Clean energy" usually means both.</p></div>
+    <div class="term-card" id="term-small-modular-reactor-smr"><div class="t">Small modular reactor (SMR)</div><p>A nuclear reactor much smaller than a traditional plant, designed to be built partly in factories so many can be made more cheaply. Tech companies are funding them for data centers; none is running in the US yet.</p></div>
+    <div class="term-card" id="term-the-buildout"><div class="t">The buildout</div><p>The 2024 to 2030 spending spree on data centers and the power to run them, from nuclear restarts to gas turbines. The main case.</p></div>
   </div>
 </section>
 

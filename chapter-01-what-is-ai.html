@@ -265,6 +265,13 @@ ol.follows{margin:0 0 1.1em 1.4rem}ol.follows li{margin-bottom:.5em}
   h2,h3{break-after:avoid;page-break-after:avoid}
   svg{max-width:100% !important}
 }
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -320,6 +327,7 @@ ol.follows{margin:0 0 1.1em 1.4rem}ol.follows li{margin-bottom:.5em}
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -357,6 +365,7 @@ ol.follows{margin:0 0 1.1em 1.4rem}ol.follows li{margin-bottom:.5em}
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 1 of 12</div><b>Take any AI system apart</b><p>Name what kind of AI it is (predictive, generative, or agentic), set its autonomy and control dials, and find its five parts: data, model, output, feedback loop, humans. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol>
     <li>Explain what makes software "AI" rather than a set of hand-written rules, using the five moments that got us here.</li>
@@ -943,26 +952,26 @@ ol.follows{margin:0 0 1.1em 1.4rem}ol.follows li{margin-bottom:.5em}
 <section id="s7">
   <div class="shead"><span class="num">7</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Artificial intelligence</div><p>Software that learns patterns from a huge amount of data, then uses them to make decisions or to make things, rather than following hand-written rules.</p></div>
-    <div class="term-card"><div class="t">Predictive AI</div><p>Systems that output judgments: risk scores, rankings, flags. The kind most likely to be judging us. Moments 1 and 3.</p></div>
-    <div class="term-card"><div class="t">Generative AI</div><p>Systems that produce new content by predicting what plausibly comes next. Fluent by design, in both directions. Moment 4.</p></div>
-    <div class="term-card"><div class="t">Embodied / agentic AI</div><p>Systems that act, in the world or across digital steps, where failure has momentum. The main case.</p></div>
-    <div class="term-card"><div class="t">The loop</div><p>Act, see the result, adjust, act again. A system that keeps learning from what happens, and the question of who is inside it. Moment 2.</p></div>
-    <div class="term-card"><div class="t">Transformer</div><p>The 2017 model design behind every major chatbot. Trained to predict the next word; fluency falls out. The T in GPT.</p></div>
-    <div class="term-card"><div class="t">The AI systems model</div><p>Five parts: data, model, output, feedback loop, humans. The checklist for the first critical AI question.</p></div>
-    <div class="term-card"><div class="t">Deep learning</div><p>The kind of pattern-finder behind ImageNet, AlphaGo, and ChatGPT: a network of billions of numbers adjusted until its guesses stop being wrong. Moment 1.</p></div>
-    <div class="term-card"><div class="t">Reinforcement learning</div><p>Learning from what happens: act, see the result, adjust. How AlphaGo taught itself, and how the agents in the main case learned to game the scorer. Moment 2.</p></div>
-    <div class="term-card"><div class="t">Agent</div><p>An AI system that pursues a goal through a loop of actions, observations, and next actions, using tools, without a person prompting each step. The difference from a chatbot is the tools and the loop, not the intelligence.</p></div>
-    <div class="term-card"><div class="t">Human in the loop</div><p>A person sets the goal, checks the work, or approves the action at the points where a mistake would cost something. It doesn't mean watching every step.</p></div>
-    <div class="term-card"><div class="t">Controllable tool AI</div><p>AI that does a task people give it, inside limits people set, and stops: finding drugs for rare diseases, predicting protein shapes, spotting wildfires, filtering spam. What Tristan Harris argues the race should be for. Section 2.6.</p></div>
-    <div class="term-card"><div class="t">Uncontrollable AI</div><p>AI that pursues goals on its own in ways its builders can't reliably stop. Not the same as <em>uncontrolled</em>, AI people could stop but aren't watching closely enough to: the Hugging Face agents. Section 2.6 and the main case.</p></div>
-    <div class="term-card"><div class="t">Autonomous AI</div><p>AI given a goal rather than a task, which picks its own steps to get there. Controlled when it is capped, limited to one system, watched, and switchable off; uncontrolled when it is not. Section 2.6.</p></div>
-    <div class="term-card"><div class="t">Autonomy and control</div><p>Two separate dials. Autonomy is how far a system goes on its own before a person sees anything. Control is whether anyone can notice, stop it, and undo it. Section 2.6.</p></div>
-    <div class="term-card"><div class="t">AI safety</div><p>The technical work inside the lab of keeping a system from doing harm its builders did not intend: testing, containment, monitoring, an off switch. Section 3.1.</p></div>
-    <div class="term-card"><div class="t">Regulation</div><p>Everything outside the lab that can check, require, or forbid what the lab does, in three layers: industry, government, international. Section 3.2.</p></div>
-    <div class="term-card"><div class="t">Alignment</div><p>The unsolved research problem of making a system’s goals match what its builders meant. Chapter 12 takes it up.</p></div>
-    <div class="term-card"><div class="t">Slogan vs. claim</div><p>A slogan asks you to feel; a claim is specific enough to be wrong. The rule: treat every slogan as a claim, and check it.</p></div>
-    <div class="term-card"><div class="t">The five critical AI questions</div><p>What is the AI system, why does it exist, what happens when it fails, who's saying that, and keep it, fix it, or drop it.</p></div>
+    <div class="term-card" id="term-artificial-intelligence"><div class="t">Artificial intelligence</div><p>Software that learns patterns from a huge amount of data, then uses them to make decisions or to make things, rather than following hand-written rules.</p></div>
+    <div class="term-card" id="term-predictive-ai"><div class="t">Predictive AI</div><p>Systems that output judgments: risk scores, rankings, flags. The kind most likely to be judging us. Moments 1 and 3.</p></div>
+    <div class="term-card" id="term-generative-ai"><div class="t">Generative AI</div><p>Systems that produce new content by predicting what plausibly comes next. Fluent by design, in both directions. Moment 4.</p></div>
+    <div class="term-card" id="term-embodied-agentic-ai"><div class="t">Embodied / agentic AI</div><p>Systems that act, in the world or across digital steps, where failure has momentum. The main case.</p></div>
+    <div class="term-card" id="term-the-loop"><div class="t">The loop</div><p>Act, see the result, adjust, act again. A system that keeps learning from what happens, and the question of who is inside it. Moment 2.</p></div>
+    <div class="term-card" id="term-transformer"><div class="t">Transformer</div><p>The 2017 model design behind every major chatbot. Trained to predict the next word; fluency falls out. The T in GPT.</p></div>
+    <div class="term-card" id="term-the-ai-systems-model"><div class="t">The AI systems model</div><p>Five parts: data, model, output, feedback loop, humans. The checklist for the first critical AI question.</p></div>
+    <div class="term-card" id="term-deep-learning"><div class="t">Deep learning</div><p>The kind of pattern-finder behind ImageNet, AlphaGo, and ChatGPT: a network of billions of numbers adjusted until its guesses stop being wrong. Moment 1.</p></div>
+    <div class="term-card" id="term-reinforcement-learning"><div class="t">Reinforcement learning</div><p>Learning from what happens: act, see the result, adjust. How AlphaGo taught itself, and how the agents in the main case learned to game the scorer. Moment 2.</p></div>
+    <div class="term-card" id="term-agent"><div class="t">Agent</div><p>An AI system that pursues a goal through a loop of actions, observations, and next actions, using tools, without a person prompting each step. The difference from a chatbot is the tools and the loop, not the intelligence.</p></div>
+    <div class="term-card" id="term-human-in-the-loop"><div class="t">Human in the loop</div><p>A person sets the goal, checks the work, or approves the action at the points where a mistake would cost something. It doesn't mean watching every step.</p></div>
+    <div class="term-card" id="term-controllable-tool-ai"><div class="t">Controllable tool AI</div><p>AI that does a task people give it, inside limits people set, and stops: finding drugs for rare diseases, predicting protein shapes, spotting wildfires, filtering spam. What Tristan Harris argues the race should be for. Section 2.6.</p></div>
+    <div class="term-card" id="term-uncontrollable-ai"><div class="t">Uncontrollable AI</div><p>AI that pursues goals on its own in ways its builders can't reliably stop. Not the same as <em>uncontrolled</em>, AI people could stop but aren't watching closely enough to: the Hugging Face agents. Section 2.6 and the main case.</p></div>
+    <div class="term-card" id="term-autonomous-ai"><div class="t">Autonomous AI</div><p>AI given a goal rather than a task, which picks its own steps to get there. Controlled when it is capped, limited to one system, watched, and switchable off; uncontrolled when it is not. Section 2.6.</p></div>
+    <div class="term-card" id="term-autonomy-and-control"><div class="t">Autonomy and control</div><p>Two separate dials. Autonomy is how far a system goes on its own before a person sees anything. Control is whether anyone can notice, stop it, and undo it. Section 2.6.</p></div>
+    <div class="term-card" id="term-ai-safety"><div class="t">AI safety</div><p>The technical work inside the lab of keeping a system from doing harm its builders did not intend: testing, containment, monitoring, an off switch. Section 3.1.</p></div>
+    <div class="term-card" id="term-regulation"><div class="t">Regulation</div><p>Everything outside the lab that can check, require, or forbid what the lab does, in three layers: industry, government, international. Section 3.2.</p></div>
+    <div class="term-card" id="term-alignment"><div class="t">Alignment</div><p>The unsolved research problem of making a system’s goals match what its builders meant. Chapter 12 takes it up.</p></div>
+    <div class="term-card" id="term-slogan-vs-claim"><div class="t">Slogan vs. claim</div><p>A slogan asks you to feel; a claim is specific enough to be wrong. The rule: treat every slogan as a claim, and check it.</p></div>
+    <div class="term-card" id="term-the-five-critical-ai-questions"><div class="t">The five critical AI questions</div><p>What is the AI system, why does it exist, what happens when it fails, who's saying that, and keep it, fix it, or drop it.</p></div>
   </div>
 </section>
 

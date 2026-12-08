@@ -260,6 +260,13 @@ ul.decide li{margin-bottom:1em}
 .thstrip .line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--pink);}
 .thkey{display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray);}
 .btn:disabled{background:#E7E7E2;color:#5A626C;cursor:default}
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
   .srcnote{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:0;margin:34px 0}
@@ -307,6 +314,7 @@ ul.decide li{margin-bottom:1em}
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -343,6 +351,7 @@ ul.decide li{margin-bottom:1em}
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 8 of 12</div><b>Test whether human control is real</b><p>Check for the three conditions (understanding, time, and authority), and watch for automation bias and oversight that is only for show. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Describe the kill chain, say where AI currently sits in it, and name which kinds of AI sit where.</li>
@@ -713,16 +722,16 @@ ul.decide li{margin-bottom:1em}
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">The kill chain</div><p>Find, fix, track, target, engage, assess: the steps militaries use to describe a strike, and the map of where AI already sits.</p></div>
-    <div class="term-card"><div class="t">Distinction</div><p>The rule that force is aimed only at combatants. With a classifier involved, it becomes a threshold that trades missed threats for wrongly flagged civilians.</p></div>
-    <div class="term-card"><div class="t">Proportionality and precaution</div><p>Distinction's partners: civilian harm can't be excessive for the military gain, and you must do what's feasible to check first.</p></div>
-    <div class="term-card"><div class="t">Meaningful human control</div><p>The universally endorsed, never-defined standard. Three conditions make it real: understanding, time, and authority.</p></div>
-    <div class="term-card"><div class="t">Automation bias</div><p>Trusting a usually-right machine without checking, especially under time pressure. The Patriot crews in 2003.</p></div>
-    <div class="term-card"><div class="t">Dual use</div><p>Technology serving civilian and military ends at once, and the ratchet by which the first quietly enables the second.</p></div>
-    <div class="term-card"><div class="t">The inversion</div><p>The gravest failures are the least visible, because secrecy and stakes rise together.</p></div>
-    <div class="term-card"><div class="t">The accountability gap</div><p>When a model shaped a wrong call, responsibility spreads across operator, commander, engineer, and vendor, and tends to land on the nearest person.</p></div>
-    <div class="term-card"><div class="t">Governance theater</div><p>Oversight performed instead of practiced. The test: enforcement, budget, deadline.</p></div>
-    <div class="term-card"><div class="t">Terminal guidance and the lock</div><p>The pilot boxes a target; if the link drops, onboard AI steers the rest of the way. The lock is the human's last decision.</p></div>
+    <div class="term-card" id="term-the-kill-chain"><div class="t">The kill chain</div><p>Find, fix, track, target, engage, assess: the steps militaries use to describe a strike, and the map of where AI already sits.</p></div>
+    <div class="term-card" id="term-distinction"><div class="t">Distinction</div><p>The rule that force is aimed only at combatants. With a classifier involved, it becomes a threshold that trades missed threats for wrongly flagged civilians.</p></div>
+    <div class="term-card" id="term-proportionality-and-precaution"><div class="t">Proportionality and precaution</div><p>Distinction's partners: civilian harm can't be excessive for the military gain, and you must do what's feasible to check first.</p></div>
+    <div class="term-card" id="term-meaningful-human-control"><div class="t">Meaningful human control</div><p>The universally endorsed, never-defined standard. Three conditions make it real: understanding, time, and authority.</p></div>
+    <div class="term-card" id="term-automation-bias"><div class="t">Automation bias</div><p>Trusting a usually-right machine without checking, especially under time pressure. The Patriot crews in 2003.</p></div>
+    <div class="term-card" id="term-dual-use"><div class="t">Dual use</div><p>Technology serving civilian and military ends at once, and the ratchet by which the first quietly enables the second.</p></div>
+    <div class="term-card" id="term-the-inversion"><div class="t">The inversion</div><p>The gravest failures are the least visible, because secrecy and stakes rise together.</p></div>
+    <div class="term-card" id="term-the-accountability-gap"><div class="t">The accountability gap</div><p>When a model shaped a wrong call, responsibility spreads across operator, commander, engineer, and vendor, and tends to land on the nearest person.</p></div>
+    <div class="term-card" id="term-governance-theater"><div class="t">Governance theater</div><p>Oversight performed instead of practiced. The test: enforcement, budget, deadline.</p></div>
+    <div class="term-card" id="term-terminal-guidance-and-the-lock"><div class="t">Terminal guidance and the lock</div><p>The pilot boxes a target; if the link drops, onboard AI steers the rest of the way. The lock is the human's last decision.</p></div>
   </div>
 </section>
 

@@ -256,6 +256,13 @@ figure.photo .credit{display:block;font-size:.76rem;margin-top:3px}
 @media print{figure.photo{break-inside:avoid;max-width:320px}}
 .decide{margin:0 0 1.1em 1.25rem;padding:0}
 .decide li{margin-bottom:1em}
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -314,6 +321,7 @@ ul.ideas li{margin-bottom:.35em}
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html" class="current" aria-current="page"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -349,6 +357,7 @@ ul.ideas li{margin-bottom:.35em}
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 11 of 12</div><b>Write the rules for a system</b><p>Decide what an AI system may do, what data it can touch, who approves its work, who reads the audit trail, and who answers when it fails. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Explain why rules for new technology exist, using market failure and the pacing problem.</li>
@@ -694,23 +703,23 @@ ul.ideas li{margin-bottom:.35em}
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">AI governance</div><p>The rules, roles, and checks that decide what an AI system may do, what data it uses, who approves its work, and who answers when it fails. Mostly written inside organizations.</p></div>
-    <div class="term-card"><div class="t">Minimum necessary access</div><p>Giving a system only the data its job needs. Every extra record is one more thing that can leak.</p></div>
-    <div class="term-card"><div class="t">Scope of authority</div><p>What a system may do on its own: draft, recommend, or act. A decision about power, not a setting.</p></div>
-    <div class="term-card"><div class="t">Human in the loop</div><p>A person approves a system's work before anything happens. Only real if the person can catch the mistakes.</p></div>
-    <div class="term-card"><div class="t">Audit trail</div><p>A record of everything a system did, in order. Only oversight if someone reads it.</p></div>
-    <div class="term-card"><div class="t">Accountability</div><p>A named person or role answers for each outcome. Never "the AI."</p></div>
-    <div class="term-card"><div class="t">Built-in control</div><p>A rule built into a system's design, like a lookup tool that can only return one record at a time, rather than an instruction telling the system to look at only one.</p></div>
-    <div class="term-card"><div class="t">Automated license plate reader (ALPR)</div><p>A camera that uses AI to capture plate numbers and vehicle details into a searchable record. Useful for finding stolen cars; risky when the records are shared or kept without limits.</p></div>
-    <div class="term-card"><div class="t">Market failure</div><p>When a market left alone produces harmful or unfair results. The main economic reason rules exist.</p></div>
-    <div class="term-card"><div class="t">Externality</div><p>A cost paid by people who weren't part of the deal, like a data center's strain on the local grid.</p></div>
-    <div class="term-card"><div class="t">Information asymmetry</div><p>One side knows far more than the other, like a company that can test its screener and an applicant who can't see it.</p></div>
-    <div class="term-card"><div class="t">The Collingridge dilemma</div><p>Early on, a technology is easy to change but its harms are unknown; later, the harms are known but it's hard to change.</p></div>
-    <div class="term-card"><div class="t">Risk-based regulation</div><p>Rules that scale with the harm a use can do. The EU AI Act's model: banned, high-risk, limited, minimal.</p></div>
-    <div class="term-card"><div class="t">The Brussels effect</div><p>When the strictest large market's rules become the global default because one product is cheaper than many.</p></div>
-    <div class="term-card"><div class="t">Preemption</div><p>A higher level of government overriding a lower level's laws. The question is always what replaces them: a floor or a ceiling.</p></div>
-    <div class="term-card"><div class="t">Collective action problem</div><p>Each player does what's best for itself and everyone ends up worse off, so nobody wants to go first.</p></div>
-    <div class="term-card"><div class="t">Regulatory capture</div><p>When a regulator ends up serving the industry it oversees, often because only the industry understands the technology.</p></div>
+    <div class="term-card" id="term-ai-governance"><div class="t">AI governance</div><p>The rules, roles, and checks that decide what an AI system may do, what data it uses, who approves its work, and who answers when it fails. Mostly written inside organizations.</p></div>
+    <div class="term-card" id="term-minimum-necessary-access"><div class="t">Minimum necessary access</div><p>Giving a system only the data its job needs. Every extra record is one more thing that can leak.</p></div>
+    <div class="term-card" id="term-scope-of-authority"><div class="t">Scope of authority</div><p>What a system may do on its own: draft, recommend, or act. A decision about power, not a setting.</p></div>
+    <div class="term-card" id="term-human-in-the-loop"><div class="t">Human in the loop</div><p>A person approves a system's work before anything happens. Only real if the person can catch the mistakes.</p></div>
+    <div class="term-card" id="term-audit-trail"><div class="t">Audit trail</div><p>A record of everything a system did, in order. Only oversight if someone reads it.</p></div>
+    <div class="term-card" id="term-accountability"><div class="t">Accountability</div><p>A named person or role answers for each outcome. Never "the AI."</p></div>
+    <div class="term-card" id="term-built-in-control"><div class="t">Built-in control</div><p>A rule built into a system's design, like a lookup tool that can only return one record at a time, rather than an instruction telling the system to look at only one.</p></div>
+    <div class="term-card" id="term-automated-license-plate-reader-alpr"><div class="t">Automated license plate reader (ALPR)</div><p>A camera that uses AI to capture plate numbers and vehicle details into a searchable record. Useful for finding stolen cars; risky when the records are shared or kept without limits.</p></div>
+    <div class="term-card" id="term-market-failure"><div class="t">Market failure</div><p>When a market left alone produces harmful or unfair results. The main economic reason rules exist.</p></div>
+    <div class="term-card" id="term-externality"><div class="t">Externality</div><p>A cost paid by people who weren't part of the deal, like a data center's strain on the local grid.</p></div>
+    <div class="term-card" id="term-information-asymmetry"><div class="t">Information asymmetry</div><p>One side knows far more than the other, like a company that can test its screener and an applicant who can't see it.</p></div>
+    <div class="term-card" id="term-the-collingridge-dilemma"><div class="t">The Collingridge dilemma</div><p>Early on, a technology is easy to change but its harms are unknown; later, the harms are known but it's hard to change.</p></div>
+    <div class="term-card" id="term-risk-based-regulation"><div class="t">Risk-based regulation</div><p>Rules that scale with the harm a use can do. The EU AI Act's model: banned, high-risk, limited, minimal.</p></div>
+    <div class="term-card" id="term-the-brussels-effect"><div class="t">The Brussels effect</div><p>When the strictest large market's rules become the global default because one product is cheaper than many.</p></div>
+    <div class="term-card" id="term-preemption"><div class="t">Preemption</div><p>A higher level of government overriding a lower level's laws. The question is always what replaces them: a floor or a ceiling.</p></div>
+    <div class="term-card" id="term-collective-action-problem"><div class="t">Collective action problem</div><p>Each player does what's best for itself and everyone ends up worse off, so nobody wants to go first.</p></div>
+    <div class="term-card" id="term-regulatory-capture"><div class="t">Regulatory capture</div><p>When a regulator ends up serving the industry it oversees, often because only the industry understands the technology.</p></div>
   </div>
 </section>
 

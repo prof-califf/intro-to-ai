@@ -258,6 +258,11 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 .gitem .gwhy b+b{color:var(--ink);}
 .copyblock pre.sample{max-height:360px;overflow:auto;}
 @media print{.copyblock pre.sample{max-height:none;overflow:visible;}}
+.skillused{border:1px solid var(--rule);border-left:4px solid var(--pink);background:#FFF5F9;padding:18px 22px;margin:26px 0;}
+.skillused .label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pinktext);margin-bottom:6px;}
+.skillused b{font-family:'Fraunces',serif;font-size:1.08rem;}
+.skillused p{margin:6px 0 0;}
+.skillused a{color:var(--pinktext);text-decoration:underline;}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -331,6 +336,7 @@ ol.writeup li{margin-bottom:12px;line-height:1.65;}
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -810,6 +816,7 @@ return match ? records[match] : 'No patient found with that name. Ask for the fu
     <li><strong>Flock: AI problem or people problem?</strong> An AI system is nothing without the people who buy it, set it up, and watch it. Was the license plate camera case mostly an AI failure or a human management failure? Then flip it: could the same cameras be used for something else, and who should get to decide that?</li>
     <li><strong>Feeds are AI.</strong> From Chapter 10: your social media feed is an AI system deciding what's true enough to show you. Why might it matter for lawmakers to treat social media companies as AI companies, and not just as places where people post? Name one rule that would change if they did.</li>
   </ol>
+  <div class="skillused"><div class="label">The AI literacy skills you just used</div><b><a href="chapter-11-rules.html">Write the rules for a system</a> <span style="color:var(--gray);font-weight:400">(Chapter 11)</span> and <a href="chapter-10-truth.html">Check before you trust or share</a> <span style="color:var(--gray);font-weight:400">(Chapter 10)</span></b><p>You built an agent, pushed it until it broke, then wrote the rules it has to follow. Governance is the scope, the access, the audit trail, and the name of whoever answers when it fails, and you just wrote all four.</p></div>
   <p><strong>AI use on this writeup.</strong> The AI in this lab is the agent you built. Don't use a chatbot to write your answers; they're short on purpose, and the point is your judgment. If you used AI for anything else, say what and how. "None" is a fine answer.</p>
 </section>
 

@@ -262,6 +262,13 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
   h2,h3{break-after:avoid;page-break-after:avoid}
   svg{max-width:100% !important}
 }
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -329,6 +336,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -365,6 +373,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 4 of 12</div><b>Ask who checked, and on whose data</b><p>Treat a company’s accuracy number as a claim until someone outside has tested it on their own data, and ask what shape the data trove has. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol>
     <li>Explain how ordinary record-keeping becomes a data trove, and why the owner of the record ends up owning the prediction.</li>
@@ -1104,27 +1113,27 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Data trove</div><p>A pile of records, collected for some other purpose, that has grown big enough to train a model. The asset behind every impressive AI, and usually typed in by people who don't own it.</p></div>
-    <div class="term-card"><div class="t">Moat</div><p>An advantage competitors can't easily cross. Here: a trove that gets better with every record other people add, which makes the owner harder to leave.</p></div>
-    <div class="term-card"><div class="t">Electronic medical record (EMR)</div><p>The digital chart a hospital or clinic keeps on every patient. Built for billing and looking things up, and now one of the biggest owned data troves in the economy.</p></div>
-    <div class="term-card"><div class="t">Knowledge graph</div><p>Information stored as labeled connections instead of rows, so a system can follow relationships hop to hop and find paths nobody wrote down. MATRIX's holds about 8.9 million dots and 33 million lines.</p></div>
-    <div class="term-card"><div class="t">Predictive AI</div><p>AI that estimates and ranks rather than generates. Runs medicine, lending, and logistics, and predates the chatbot era. Chapter 1's first kind.</p></div>
-    <div class="term-card"><div class="t">Garbage in, garbage out</div><p>A model learns whatever its records say, mistakes included, and repeats those mistakes as confident output. The simplest reason a model can be wrong with nobody lying.</p></div>
-    <div class="term-card"><div class="t">The long tail</div><p>A few things get most of the attention and a very large number of things get almost none. Sort diseases by research and you get it: a head of common, well-funded diseases and a tail of thousands with almost no studies each.</p></div>
-    <div class="term-card"><div class="t">The data trove has a shape</div><p>A model inherits the data trove's thick and thin places, and the thin places come out as confident low scores. In the literature: the research gap becomes the prediction gap.</p></div>
-    <div class="term-card"><div class="t">Path</div><p>A route along a knowledge graph's lines from one dot to another. In a recommendation system or a drug-repurposing graph, the path is both the prediction and its reason.</p></div>
-    <div class="term-card"><div class="t">Invisible failure</div><p>A failure no one can observe: the cure never surfaced, the patient the alert never flagged. The third critical AI question exists for exactly this.</p></div>
-    <div class="term-card"><div class="t">Drug repurposing</div><p>Using an approved drug to treat a disease it wasn't approved for. Cheap, fast, already safe in humans, and commercially neglected: no patent, no profit, nobody paid to look.</p></div>
-    <div class="term-card"><div class="t">Survivorship bias</div><p>Judging something only by the cases that made it far enough to be seen. We hear about the patient who recovered; the ones a top match didn't help rarely get published, so the success rate looks better than it is.</p></div>
-    <div class="term-card"><div class="t">External validation</div><p>Someone outside the company runs the model on their own data and publishes the result. Without one, a model's accuracy is whatever the company says it is.</p></div>
-    <div class="term-card"><div class="t">Proprietary model</div><p>A model its owner won't let customers look inside. When a hospital can't inspect it, an outside test on its own patients is the only check it has.</p></div>
-    <div class="term-card"><div class="t">Distribution shift</div><p>Why a model's accuracy drops when it leaves the data it was trained on: different patients, equipment, and habits. One honest reason two numbers differ with nobody lying.</p></div>
-    <div class="term-card"><div class="t">Alert fatigue</div><p>What humans do when a system fires too often: stop looking. A human in the loop who has learned to click past the alert is a human out of the loop with extra steps.</p></div>
-    <div class="term-card"><div class="t">Human in, on, or out of the loop</div><p>Three places a person can stand in an AI system: making the final call, watching and able to step in, or absent in the moment. Each has a price.</p></div>
-    <div class="term-card"><div class="t">The human gate</div><p>The point where a person decides whether an AI output goes forward. Sometimes the safeguard, sometimes the noise, sometimes technically there and no longer looking.</p></div>
-    <div class="term-card"><div class="t">Automation bias</div><p>Trusting a reliable-seeming system so much that you stop checking it. The radiologist who signs off on the "normal" flag without opening the scan.</p></div>
-    <div class="term-card"><div class="t">Algorithmic aversion</div><p>The opposite habit: overriding a system's answer with your own even when the system is more likely to be right. The JAMA authors' explanation for 76 beating 90.</p></div>
-    <div class="term-card"><div class="t">Randomized controlled trial (RCT)</div><p>An experiment that randomly assigns who gets the change, so a difference can be credited to the change and not to chance. Medicine's gold standard, and the design behind all three trials in Table 3.</p></div>
+    <div class="term-card" id="term-data-trove"><div class="t">Data trove</div><p>A pile of records, collected for some other purpose, that has grown big enough to train a model. The asset behind every impressive AI, and usually typed in by people who don't own it.</p></div>
+    <div class="term-card" id="term-moat"><div class="t">Moat</div><p>An advantage competitors can't easily cross. Here: a trove that gets better with every record other people add, which makes the owner harder to leave.</p></div>
+    <div class="term-card" id="term-electronic-medical-record-emr"><div class="t">Electronic medical record (EMR)</div><p>The digital chart a hospital or clinic keeps on every patient. Built for billing and looking things up, and now one of the biggest owned data troves in the economy.</p></div>
+    <div class="term-card" id="term-knowledge-graph"><div class="t">Knowledge graph</div><p>Information stored as labeled connections instead of rows, so a system can follow relationships hop to hop and find paths nobody wrote down. MATRIX's holds about 8.9 million dots and 33 million lines.</p></div>
+    <div class="term-card" id="term-predictive-ai"><div class="t">Predictive AI</div><p>AI that estimates and ranks rather than generates. Runs medicine, lending, and logistics, and predates the chatbot era. Chapter 1's first kind.</p></div>
+    <div class="term-card" id="term-garbage-in-garbage-out"><div class="t">Garbage in, garbage out</div><p>A model learns whatever its records say, mistakes included, and repeats those mistakes as confident output. The simplest reason a model can be wrong with nobody lying.</p></div>
+    <div class="term-card" id="term-the-long-tail"><div class="t">The long tail</div><p>A few things get most of the attention and a very large number of things get almost none. Sort diseases by research and you get it: a head of common, well-funded diseases and a tail of thousands with almost no studies each.</p></div>
+    <div class="term-card" id="term-the-data-trove-has-a-shape"><div class="t">The data trove has a shape</div><p>A model inherits the data trove's thick and thin places, and the thin places come out as confident low scores. In the literature: the research gap becomes the prediction gap.</p></div>
+    <div class="term-card" id="term-path"><div class="t">Path</div><p>A route along a knowledge graph's lines from one dot to another. In a recommendation system or a drug-repurposing graph, the path is both the prediction and its reason.</p></div>
+    <div class="term-card" id="term-invisible-failure"><div class="t">Invisible failure</div><p>A failure no one can observe: the cure never surfaced, the patient the alert never flagged. The third critical AI question exists for exactly this.</p></div>
+    <div class="term-card" id="term-drug-repurposing"><div class="t">Drug repurposing</div><p>Using an approved drug to treat a disease it wasn't approved for. Cheap, fast, already safe in humans, and commercially neglected: no patent, no profit, nobody paid to look.</p></div>
+    <div class="term-card" id="term-survivorship-bias"><div class="t">Survivorship bias</div><p>Judging something only by the cases that made it far enough to be seen. We hear about the patient who recovered; the ones a top match didn't help rarely get published, so the success rate looks better than it is.</p></div>
+    <div class="term-card" id="term-external-validation"><div class="t">External validation</div><p>Someone outside the company runs the model on their own data and publishes the result. Without one, a model's accuracy is whatever the company says it is.</p></div>
+    <div class="term-card" id="term-proprietary-model"><div class="t">Proprietary model</div><p>A model its owner won't let customers look inside. When a hospital can't inspect it, an outside test on its own patients is the only check it has.</p></div>
+    <div class="term-card" id="term-distribution-shift"><div class="t">Distribution shift</div><p>Why a model's accuracy drops when it leaves the data it was trained on: different patients, equipment, and habits. One honest reason two numbers differ with nobody lying.</p></div>
+    <div class="term-card" id="term-alert-fatigue"><div class="t">Alert fatigue</div><p>What humans do when a system fires too often: stop looking. A human in the loop who has learned to click past the alert is a human out of the loop with extra steps.</p></div>
+    <div class="term-card" id="term-human-in-on-or-out-of-the-loop"><div class="t">Human in, on, or out of the loop</div><p>Three places a person can stand in an AI system: making the final call, watching and able to step in, or absent in the moment. Each has a price.</p></div>
+    <div class="term-card" id="term-the-human-gate"><div class="t">The human gate</div><p>The point where a person decides whether an AI output goes forward. Sometimes the safeguard, sometimes the noise, sometimes technically there and no longer looking.</p></div>
+    <div class="term-card" id="term-automation-bias"><div class="t">Automation bias</div><p>Trusting a reliable-seeming system so much that you stop checking it. The radiologist who signs off on the "normal" flag without opening the scan.</p></div>
+    <div class="term-card" id="term-algorithmic-aversion"><div class="t">Algorithmic aversion</div><p>The opposite habit: overriding a system's answer with your own even when the system is more likely to be right. The JAMA authors' explanation for 76 beating 90.</p></div>
+    <div class="term-card" id="term-randomized-controlled-trial-rct"><div class="t">Randomized controlled trial (RCT)</div><p>An experiment that randomly assigns who gets the change, so a difference can be credited to the change and not to chance. Medicine's gold standard, and the design behind all three trials in Table 3.</p></div>
   </div>
 </section>
 

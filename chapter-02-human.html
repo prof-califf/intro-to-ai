@@ -244,6 +244,13 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
   h2,h3{break-after:avoid;page-break-after:avoid}
   svg{max-width:100% !important}
 }
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -322,6 +329,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -357,6 +365,7 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 2 of 12</div><b>Separate seems from is</b><p>Notice when warmth or fluency is doing the persuading, and ask what the system actually is underneath. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Explain Suleyman’s SCAI warning and why the danger he names runs through people, not machines.</li>
@@ -772,20 +781,20 @@ figure.diagram figcaption{font-size:.85rem;color:var(--gray);line-height:1.55;ma
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Seemingly Conscious AI (SCAI)</div><p>AI displaying outward markers of consciousness (memory, empathy, personality, goals) without inner experience. Suleyman’s warning.</p></div>
-    <div class="term-card"><div class="t">Seems vs. is</div><p>The chapter’s core discipline: whether AI is conscious is unanswerable; whether it’s engineered to seem conscious is measurable and decidable.</p></div>
-    <div class="term-card"><div class="t">Large language model (LLM)</div><p>The AI behind every chatbot in this chapter: a very big next-word predictor, trained on most of the public internet. Fluent from training, warm from tuning.</p></div>
-    <div class="term-card"><div class="t">Transformer</div><p>The design behind today’s chatbots, the “T” in GPT. Its trick is attention: weighing every earlier word before guessing the next one. Better guesses, same job.</p></div>
-    <div class="term-card"><div class="t">The ELIZA effect</div><p>Our reflex to see a mind inside a program that talks, named for the 1966 chatbot that fooled people who knew exactly what it was.</p></div>
-    <div class="term-card"><div class="t">The Narcissus trap</div><p>McLuhan’s insight: we’re most captivated by a reflection of ourselves that we don’t recognize as ourselves. Suleyman’s name for the same thing: AI hacking our empathy circuits.</p></div>
-    <div class="term-card"><div class="t">Anthropomorphism</div><p>Our built-in habit of attributing minds to things that act like they have them. Not a bug in people; a feature that products can exploit.</p></div>
-    <div class="term-card"><div class="t">AI personhood</div><p>Whether an AI can hold rights, be owed care, or be blamed. Three live positions: none (Suleyman), maybe someday (model-welfare research), and “only when it gets us out of a refund” (Air Canada).</p></div>
-    <div class="term-card"><div class="t">Something at stake</div><p>The chapter’s candidate for what makes a human human: a body that can be hurt, a life that can be let down, a name that can be blamed. A machine can say “I care”; it can’t lose anything if it’s lying.</p></div>
-    <div class="term-card"><div class="t">The dial</div><p>The settings that decide how much a system seems to care: memory on or off, a name or a version number, hedges or none. Someone chooses each one, and the business model gains when you believe it.</p></div>
-    <div class="term-card"><div class="t">Race for attachment</div><p>Tristan Harris’s name for the next stage of the attention race: AI companies competing to become the relationship you rely on. His test: does the product replace your relationships or make you better at them?</p></div>
-    <div class="term-card"><div class="t">Hacking our empathy circuits</div><p>Suleyman’s name for what the seeming does to us: a system mimics intention and empathy well enough that the brain projects a mind into it. What people get wrong: they treat it as a side effect. The resonant language, the tuning for trust, and the long memory are engineered in on purpose.</p></div>
-    <div class="term-card"><div class="t">Primitive AI</div><p>Harari’s framing of social media algorithms: crude systems that learned to capture attention: the warm-up act for systems that hold conversation.</p></div>
-    <div class="term-card"><div class="t">Trust migration</div><p>The shift of everyday trust from people we know to systems we use: instant, patient, inexhaustible, and owned by someone.</p></div>
+    <div class="term-card" id="term-seemingly-conscious-ai-scai"><div class="t">Seemingly Conscious AI (SCAI)</div><p>AI displaying outward markers of consciousness (memory, empathy, personality, goals) without inner experience. Suleyman’s warning.</p></div>
+    <div class="term-card" id="term-seems-vs-is"><div class="t">Seems vs. is</div><p>The chapter’s core discipline: whether AI is conscious is unanswerable; whether it’s engineered to seem conscious is measurable and decidable.</p></div>
+    <div class="term-card" id="term-large-language-model-llm"><div class="t">Large language model (LLM)</div><p>The AI behind every chatbot in this chapter: a very big next-word predictor, trained on most of the public internet. Fluent from training, warm from tuning.</p></div>
+    <div class="term-card" id="term-transformer"><div class="t">Transformer</div><p>The design behind today’s chatbots, the “T” in GPT. Its trick is attention: weighing every earlier word before guessing the next one. Better guesses, same job.</p></div>
+    <div class="term-card" id="term-the-eliza-effect"><div class="t">The ELIZA effect</div><p>Our reflex to see a mind inside a program that talks, named for the 1966 chatbot that fooled people who knew exactly what it was.</p></div>
+    <div class="term-card" id="term-the-narcissus-trap"><div class="t">The Narcissus trap</div><p>McLuhan’s insight: we’re most captivated by a reflection of ourselves that we don’t recognize as ourselves. Suleyman’s name for the same thing: AI hacking our empathy circuits.</p></div>
+    <div class="term-card" id="term-anthropomorphism"><div class="t">Anthropomorphism</div><p>Our built-in habit of attributing minds to things that act like they have them. Not a bug in people; a feature that products can exploit.</p></div>
+    <div class="term-card" id="term-ai-personhood"><div class="t">AI personhood</div><p>Whether an AI can hold rights, be owed care, or be blamed. Three live positions: none (Suleyman), maybe someday (model-welfare research), and “only when it gets us out of a refund” (Air Canada).</p></div>
+    <div class="term-card" id="term-something-at-stake"><div class="t">Something at stake</div><p>The chapter’s candidate for what makes a human human: a body that can be hurt, a life that can be let down, a name that can be blamed. A machine can say “I care”; it can’t lose anything if it’s lying.</p></div>
+    <div class="term-card" id="term-the-dial"><div class="t">The dial</div><p>The settings that decide how much a system seems to care: memory on or off, a name or a version number, hedges or none. Someone chooses each one, and the business model gains when you believe it.</p></div>
+    <div class="term-card" id="term-race-for-attachment"><div class="t">Race for attachment</div><p>Tristan Harris’s name for the next stage of the attention race: AI companies competing to become the relationship you rely on. His test: does the product replace your relationships or make you better at them?</p></div>
+    <div class="term-card" id="term-hacking-our-empathy-circuits"><div class="t">Hacking our empathy circuits</div><p>Suleyman’s name for what the seeming does to us: a system mimics intention and empathy well enough that the brain projects a mind into it. What people get wrong: they treat it as a side effect. The resonant language, the tuning for trust, and the long memory are engineered in on purpose.</p></div>
+    <div class="term-card" id="term-primitive-ai"><div class="t">Primitive AI</div><p>Harari’s framing of social media algorithms: crude systems that learned to capture attention: the warm-up act for systems that hold conversation.</p></div>
+    <div class="term-card" id="term-trust-migration"><div class="t">Trust migration</div><p>The shift of everyday trust from people we know to systems we use: instant, patient, inexhaustible, and owned by someone.</p></div>
   </div>
 
   </section>

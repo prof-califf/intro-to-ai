@@ -260,6 +260,13 @@ figure.photo .credit{display:block;font-size:.76rem;margin-top:3px}
 @media print{figure.photo{break-inside:avoid;max-width:320px}}
 .decide{margin:0 0 1.1em 1.25rem;padding:0}
 .decide li{margin-bottom:1em}
+.contents .skilltag{border-left:4px solid var(--pink);background:#FFF5F9;padding:12px 16px;margin:0 0 20px;}
+.contents .skilltag .label{color:var(--pinktext);margin-bottom:4px;}
+.contents .skilltag b{display:block;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:4px;}
+.contents .skilltag p{margin:0;font-size:.93rem;}
+.contents .skilltag a{color:var(--pinktext);text-decoration:underline;}
+.term-card[id]{scroll-margin-top:68px;}
+.term-card:target{background:#FFF5F9;box-shadow:inset 4px 0 0 var(--pink);}
 </style>
 <style>
 .tryit details{border-top:1px dashed var(--rule);padding:10px 0;}
@@ -317,6 +324,7 @@ figure.photo .credit{display:block;font-size:.76rem;margin-top:3px}
 <a href="chapter-10-truth.html"><span class="lbl">Chapter 10 · Week 10</span>Truth</a>
 <a href="chapter-11-rules.html"><span class="lbl">Chapter 11 · Week 10</span>Who Makes the Rules?</a>
 <a href="chapter-12-future.html"><span class="lbl">Chapter 12 · Week 10</span>The Future</a>
+<a href="glossary.html"><span class="lbl">All twelve chapters</span>AI Literacy Glossary</a>
 </div></div>
       <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddl" data-dd="ddl">Labs<span class="caret" aria-hidden="true">▾</span></button>
 <div class="dd-menu" id="ddl">
@@ -352,6 +360,7 @@ figure.photo .credit{display:block;font-size:.76rem;margin-top:3px}
 </div>
 
 <div class="contents">
+  <div class="skilltag"><div class="label">AI literacy skill 9 of 12</div><b>Tell automating from complementing</b><p>Sort the tasks AI does for a person from the tasks where it makes the person better, and don’t read a pattern in the data as proof of its cause. <a href="index.html#toolkit">See the whole toolkit</a>.</p></div>
   <div class="label">Learning objectives</div>
   <ol type="1">
 <li>Explain the productivity paradox and why economists judge a technology by productivity rather than by user counts.</li>
@@ -676,14 +685,14 @@ figure.photo .credit{display:block;font-size:.76rem;margin-top:3px}
 <section id="s5">
   <div class="shead"><span class="num">5</span><h2>Key terms</h2></div>
   <div class="terms">
-    <div class="term-card"><div class="t">Productivity</div><p>Output per hour worked: the scoreboard economists trust over user counts and stock prices.</p></div>
-    <div class="term-card"><div class="t">Productivity paradox</div><p>Transformative technology, flat statistics. Solow's computers, and possibly AI's current moment.</p></div>
-    <div class="term-card"><div class="t">General-purpose technology</div><p>A technology that transforms everything, slowly: steam, electricity, computing. The payoff arrives through reorganization.</p></div>
-    <div class="term-card"><div class="t">Extensive vs. intensive margin</div><p>How many use it vs. how deeply it's woven in. The revolution is on the first margin; the money is on the second.</p></div>
-    <div class="term-card"><div class="t">AI exposure</div><p>How much of a job's tasks current AI can plausibly perform. Measures overlap, not destiny.</p></div>
-    <div class="term-card"><div class="t">Automating vs. complementing use</div><p>AI doing the task vs. AI extending the person. Entry-level employment is falling in the first and holding in the second.</p></div>
-    <div class="term-card"><div class="t">Codified vs. tacit knowledge</div><p>Written-down knowledge AI reproduces well vs. knowledge earned through practice that it doesn't.</p></div>
-    <div class="term-card"><div class="t">Descriptive vs. causal</div><p>Data can show a pattern exists without proving what caused it. The Canaries researchers say so themselves.</p></div>
+    <div class="term-card" id="term-productivity"><div class="t">Productivity</div><p>Output per hour worked: the scoreboard economists trust over user counts and stock prices.</p></div>
+    <div class="term-card" id="term-productivity-paradox"><div class="t">Productivity paradox</div><p>Transformative technology, flat statistics. Solow's computers, and possibly AI's current moment.</p></div>
+    <div class="term-card" id="term-general-purpose-technology"><div class="t">General-purpose technology</div><p>A technology that transforms everything, slowly: steam, electricity, computing. The payoff arrives through reorganization.</p></div>
+    <div class="term-card" id="term-extensive-vs-intensive-margin"><div class="t">Extensive vs. intensive margin</div><p>How many use it vs. how deeply it's woven in. The revolution is on the first margin; the money is on the second.</p></div>
+    <div class="term-card" id="term-ai-exposure"><div class="t">AI exposure</div><p>How much of a job's tasks current AI can plausibly perform. Measures overlap, not destiny.</p></div>
+    <div class="term-card" id="term-automating-vs-complementing-use"><div class="t">Automating vs. complementing use</div><p>AI doing the task vs. AI extending the person. Entry-level employment is falling in the first and holding in the second.</p></div>
+    <div class="term-card" id="term-codified-vs-tacit-knowledge"><div class="t">Codified vs. tacit knowledge</div><p>Written-down knowledge AI reproduces well vs. knowledge earned through practice that it doesn't.</p></div>
+    <div class="term-card" id="term-descriptive-vs-causal"><div class="t">Descriptive vs. causal</div><p>Data can show a pattern exists without proving what caused it. The Canaries researchers say so themselves.</p></div>
   </div>
 </section>
 
