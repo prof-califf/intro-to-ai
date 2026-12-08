@@ -203,6 +203,8 @@ select{padding:9px 12px;border:1px solid var(--rule);background:#fff;font-family
 .wk .day b{min-width:86px;display:inline-block;font-weight:600;}
 .wk .due{display:inline-block;background:var(--yellow);color:var(--ink);font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;}
 .wk .off{color:var(--gray);}
+.wk.now{border:3px solid var(--pink);box-shadow:0 0 0 4px rgba(255,61,138,.15);}
+.wk .nowtag{display:inline-block;background:var(--pink);color:var(--dark);font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle;font-family:Inter,sans-serif;}
 .wk.holiday{background:var(--dark);color:#E8EAED;border-color:var(--dark);}
 .wk.holiday h3{color:#fff;}
 .wk.holiday .day{border-top:1px dashed #2A3038;}
@@ -539,6 +541,24 @@ select{padding:9px 12px;border:1px solid var(--rule);background:#fff;font-family
   document.addEventListener('click',closeAll);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
   document.querySelectorAll('.dd-menu').forEach(function(m){m.addEventListener('click',function(e){e.stopPropagation();});});
+})();
+</script>
+<script>
+(function(){
+  var M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Sept:8,Oct:9,Nov:10,Dec:11};
+  var today=new Date();today.setHours(0,0,0,0);
+  document.querySelectorAll('.wk').forEach(function(wk){
+    var d=wk.querySelector('.dates');if(!d)return;
+    var m=d.textContent.match(/([A-Z][a-z]+)\s+(\d+)/);if(!m||!(m[1] in M))return;
+    var start=new Date(2026,M[m[1]],+m[2]);
+    start.setDate(start.getDate()-((start.getDay()+6)%7));
+    var end=new Date(start);end.setDate(end.getDate()+7);
+    if(today>=start&&today<end){
+      wk.classList.add('now');
+      var w=wk.querySelector('.wnum');
+      if(w){var t=document.createElement('span');t.className='nowtag';t.textContent='This week';w.after(t);}
+    }
+  });
 })();
 </script>
 </body>
